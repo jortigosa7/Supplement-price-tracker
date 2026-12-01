@@ -12,5 +12,19 @@
     "precio": 13.99,
     "hasta": "2026-12-02",
     "nota": "13,99 € (antes 29,99 €) comprobado en myprotein.es el 27/11/2026; el historial tiene dos registros a 5 € sin verificar"
+  },
+  {
+    "id": "proteina-de-soja-aislada-2-0-2kg-desconocida",
+    "tienda": "HSN",
+    "precio": 7.5,
+    "hasta": "2026-12-07",
+    "nota": "Black Friday HSN: 2kg a 14,99 € (7,50 €/kg). Precio real verificado en hsnstore.com el 01/12/2026 — optionPrices confirma finalPrice correcto para formato 2kg. Precio normal: ~20,67 € (10,34 €/kg)"
+  },
+  {
+    "id": "creatina-monohidrato-en-polvo-200-mesh-1kg-desconocida",
+    "tienda": "HSN",
+    "precio": 9.5,
+    "hasta": "2026-12-07",
+    "nota": "Black Friday HSN: 1kg a 9,50 € (9,50 €/kg). Precio real verificado en hsnstore.com el 01/12/2026 — optionPrices confirma finalPrice correcto para formato 1kg. Precio normal: ~13,90 €/kg"
   }
 ]
