@@ -2071,6 +2071,7 @@ def _price_history_por_id(historial: list[dict], productos_web=None) -> dict:
 # es 1 kg (no "0,1 kg"). Antes de nov 2026 esos IDs se leían mal.
 _TOKEN_PESO_ID = r'-(?:([1-9]\d*)-(\d{1,2})(?=kg)|(\d+))(g|kg)(?=-(?:hsn|myprotein|hivital|prozis|nutritienda|desconocida)(?:-\d+)?$)'
 _STRIP_PESO_FROM_ID_RE = re.compile(_TOKEN_PESO_ID, re.IGNORECASE)
+_SUFIJOS_TIENDA_ID = ("hsn", "myprotein", "hivital", "prozis", "nutritienda")
 
 
 def _hist_by_slug(hist_by_id: dict) -> dict:
@@ -2083,6 +2084,23 @@ def _hist_by_slug(hist_by_id: dict) -> dict:
     for pid, entries in hist_by_id.items():
         slug_base = _STRIP_PESO_FROM_ID_RE.sub('', pid)
         by_slug.setdefault(slug_base, []).extend(entries)
+
+    # Migrar entradas de claves '-desconocida' a '{raiz}-{tienda}'.
+    # Cuando el historial es anterior a que se identificara la tienda del producto,
+    # las entradas están bajo p.ej. 'impact-whey-protein-desconocida' pero el
+    # producto actual usa 'impact-whey-protein-myprotein'.
+    for slug in list(by_slug):
+        if not slug.endswith("-desconocida"):
+            continue
+        raiz = slug[:-len("-desconocida")]
+        for e in by_slug[slug]:
+            tienda_sfx = (e.get("tienda") or "").lower()
+            if tienda_sfx not in _SUFIJOS_TIENDA_ID:
+                continue
+            target = f"{raiz}-{tienda_sfx}"
+            existing = {(x.get("fecha"), x.get("tienda")) for x in by_slug.get(target, [])}
+            if (e.get("fecha"), e.get("tienda")) not in existing:
+                by_slug.setdefault(target, []).append(e)
 
     # Deduplicar y ordenar
     for slug in by_slug:
@@ -2957,6 +2975,13 @@ def generar_pares_comparacion(
         if raiz == missing_id:
             return None  # el ID no tiene peso: no hay nada que ignorar
         candidatos = _por_raiz.get(raiz, [])
+        # Si la raíz acaba en '-desconocida' y no hay candidatos directos,
+        # buscar '{base}-{tienda}' para cada tienda conocida.
+        if not candidatos and raiz.endswith("-desconocida"):
+            base = raiz[:-len("-desconocida")]
+            candidatos = []
+            for sfx in _SUFIJOS_TIENDA_ID:
+                candidatos.extend(_por_raiz.get(f"{base}-{sfx}", []))
         if len(candidatos) == 1:
             print(f"  [alias-raiz] {missing_id} → {candidatos[0]['id']}")
             return _hacer_alias(missing_id, candidatos[0])
