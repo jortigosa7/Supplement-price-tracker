@@ -184,13 +184,24 @@ def _extraer_precio_opcion_detalle(html: str, option_id: str) -> float | None:
     """
     Extrae el finalPrice del JSON optionPrices de Magento 2 para una opción concreta.
     Patrón: "OPTION_ID":{"baseOldPrice":...,"finalPrice":{"amount":X}...}
+
+    Busca primero dentro del bloque "optionPrices" para evitar falsos positivos
+    cuando el mismo option_id aparece antes en otros bloques JSON (p.ej.
+    initProductAnalysis con PDFs de certificados). Si no localiza el bloque,
+    usa el HTML completo como fallback.
     """
     if not option_id:
         return None
-    idx = html.find(f'"{option_id}":')
+    # Localizar el bloque optionPrices y buscar solo dentro de él
+    op_start = html.find('"optionPrices"')
+    if op_start != -1:
+        search_html = html[op_start:]
+    else:
+        search_html = html
+    idx = search_html.find(f'"{option_id}":')
     if idx == -1:
         return None
-    snippet = html[idx: idx + 400]
+    snippet = search_html[idx: idx + 400]
     m = re.search(r'"finalPrice"\s*:\s*\{"amount"\s*:\s*([0-9.]+)', snippet)
     if m:
         return round(float(m.group(1)), 2)
