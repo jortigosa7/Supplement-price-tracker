@@ -2399,7 +2399,7 @@ def _titulo_alternativas(producto: dict, alternativas: list) -> str:
     return _SECCION_CATEGORIA.get(producto["categoria"], "Alternativas similares")
 
 
-def generar_categoria(env, cat_raw: str, cfg: dict, productos_web: list[dict], last_updated: str, slugs_comparacion: set | None = None, comparaciones_data: list | None = None):
+def generar_categoria(env, cat_raw: str, cfg: dict, productos_web: list[dict], last_updated: str, slugs_comparacion: set | None = None, comparaciones_data: list | None = None, tiendas_afiliadas_cfg: list | None = None):
     """Genera docs/{slug}/index.html para una categoría."""
     template = env.get_template("category.html")
 
@@ -2520,6 +2520,34 @@ def generar_categoria(env, cat_raw: str, cfg: dict, productos_web: list[dict], l
             p["top5_precio_label"] = f"{pkg:.2f} €/kg".replace('.', ',') if pkg else None
     top5 = _top5_sorted[:5]
 
+    # Bloque "En tiendas colaboradoras": máx 3 productos de tiendas afiliadas,
+    # máx 1 por tienda, con el mismo criterio de orden que el top 5.
+    tiendas_colaboradoras = []
+    _tiendas_afiliadas_nombres = {t["nombre"] for t in (tiendas_afiliadas_cfg or [])}
+    if _tiendas_afiliadas_nombres:
+        _pool_afil = [
+            p for p in prods_principales
+            if not p.get("agotado") and not p.get("sin_precio")
+            and p.get("id") not in IDS_PRECIO_SOSPECHOSO
+            and p.get("tienda_mas_barata") in _tiendas_afiliadas_nombres
+        ]
+        _usa_proteina = (cfg["slug"] == "proteina-whey" or cfg.get("subcategoria") == "vegana")
+        _metric_afil = "precio_por_kg_proteina" if _usa_proteina else "precio_por_kg_min"
+        _pool_afil_sorted = sorted(
+            _pool_afil,
+            key=lambda p: p.get(_metric_afil) or p.get("precio_por_kg_min") or 9999
+        )
+        _vistas_tienda: set = set()
+        for p in _pool_afil_sorted:
+            t = p.get("tienda_mas_barata")
+            if t not in _vistas_tienda:
+                pc = dict(p)
+                pc["img_src"] = _img_local(p["id"], source_slug, p.get("imagen_url"))
+                tiendas_colaboradoras.append(pc)
+                _vistas_tienda.add(t)
+            if len(tiendas_colaboradoras) == 3:
+                break
+
     ctx = {
         **contexto_base(last_updated),
         "active_slug":             cfg["slug"],
@@ -2534,6 +2562,7 @@ def generar_categoria(env, cat_raw: str, cfg: dict, productos_web: list[dict], l
         "slugs_comparacion":       json.dumps(list(slugs_cat)),
         "comparaciones_cat":       comparaciones_cat,
         "top5":                    top5,
+        "tiendas_colaboradoras":   tiendas_colaboradoras,
     }
 
     html = template.render(**ctx)
@@ -5313,7 +5342,7 @@ if __name__ == "__main__":
 
     slugs_set = set(compare_slugs)
     for cat_raw, cfg in CATEGORIA_CONFIG.items():
-        generar_categoria(env, cat_raw, cfg, productos_web, last_updated, slugs_comparacion=slugs_set, comparaciones_data=_pares_json)
+        generar_categoria(env, cat_raw, cfg, productos_web, last_updated, slugs_comparacion=slugs_set, comparaciones_data=_pares_json, tiendas_afiliadas_cfg=tiendas_cfg)
 
     # 4c. Páginas de producto individuales
     print("\n📄 Generando páginas de producto...")
