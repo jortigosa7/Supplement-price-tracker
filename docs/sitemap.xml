@@ -163,13 +163,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stackfit.es/comparar/100-whey-protein-concentrate-500g-hsn-vs-evowhey-protein-2kg-hsn/</loc>
+    <loc>https://stackfit.es/comparar/100-whey-protein-concentrate-2kg-hsn-vs-evowhey-protein-2kg-hsn/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stackfit.es/comparar/100-whey-protein-concentrate-500g-hsn-vs-evobasic-whey-2kg-hsn/</loc>
+    <loc>https://stackfit.es/comparar/100-whey-protein-concentrate-2kg-hsn-vs-evobasic-whey-2kg-hsn/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -223,7 +223,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stackfit.es/comparar/100-whey-protein-concentrate-500g-hsn-vs-evolate-2-0-whey-isolate-cfm-2kg-hsn/</loc>
+    <loc>https://stackfit.es/comparar/100-whey-protein-concentrate-2kg-hsn-vs-evolate-2-0-whey-isolate-cfm-2kg-hsn/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -241,7 +241,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stackfit.es/comparar/100-whey-protein-concentrate-500g-hsn-vs-evowhey-protein-sin-edulcorantes-2kg-hsn/</loc>
+    <loc>https://stackfit.es/comparar/100-whey-protein-concentrate-2kg-hsn-vs-evowhey-protein-sin-edulcorantes-2kg-hsn/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -265,7 +265,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stackfit.es/comparar/100-whey-protein-concentrate-500g-hsn-vs-evowhey-oats-2kg-hsn/</loc>
+    <loc>https://stackfit.es/comparar/100-whey-protein-concentrate-2kg-hsn-vs-evowhey-oats-2kg-hsn/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -295,7 +295,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stackfit.es/comparar/evobeast-1kg-hsn-vs-origin-jacked-pump-620g-myprotein/</loc>
+    <loc>https://stackfit.es/comparar/evobeast-1kg-hsn-vs-origin-jacked-pump-620g-620g-myprotein/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -421,7 +421,13 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stackfit.es/comparar/evolate-2-0-whey-isolate-cfm-2kg-hsn-vs-impact-whey-isolate-30g-myprotein/</loc>
+    <loc>https://stackfit.es/comparar/evowhey-protein-2kg-hsn-vs-impact-whey-protein-870g-myprotein/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://stackfit.es/comparar/evolate-2-0-whey-isolate-cfm-2kg-hsn-vs-impact-whey-isolate-2-88kg-myprotein/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -445,7 +451,7 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stackfit.es/comparar/aislado-de-proteina-de-guisante-2-88kg-myprotein-vs-proteina-de-guisante-aislada-2-0-2kg-hsn/</loc>
+    <loc>https://stackfit.es/comparar/aislado-de-proteina-de-guisante-2-7kg-myprotein-vs-proteina-de-guisante-aislada-2-0-2kg-hsn/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
@@ -469,36 +475,6 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://stackfit.es/bcaa/bcaa-s-instantaneo-2-1-1-2-0-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/bcaa/evobcaa-s-complex-en-polvo-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/bcaa/evo-4-1-1-bcaa-s-instantaneos-en-polvo-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/bcaa/evobcaa-s-2-0-bcaa-s-12-1-1-glutamina-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/bcaa/bcaa-s-instantaneo-4-1-1-2-0-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://stackfit.es/bcaa/bcaa-2-1-1-myprotein/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
@@ -511,61 +487,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://stackfit.es/creatina/creatina-monohidrato-en-polvo-myprotein/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/creatina/evocreatine-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/creatina/creatina-excell-100-creapure-en-polvo-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://stackfit.es/creatina/the-creatine-creapure-myprotein/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/pre-entreno/l-taurina-en-polvo-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/pre-entreno/beta-alanina-en-polvo-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/pre-entreno/evobeast-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/pre-entreno/beta-alanina-en-polvo-myprotein/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/pre-entreno/evoeaa-s-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/pre-entreno/evordx-2-0-hsn/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -577,49 +499,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://stackfit.es/pre-entreno/evostamina-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/pre-entreno/aminoacidos-esenciales-eaa-s-en-polvo-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/pre-entreno/origin-pre-entreno-myprotein/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/pre-entreno/evoeaa-s-energy-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/pre-entreno/glycopump-glicerol-en-polvo-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/pre-entreno/l-citrulina-base-en-polvo-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://stackfit.es/pre-entreno/mezcla-pre-entreno-myprotein/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/pre-entreno/d-ribosa-en-polvo-hsn/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -631,97 +511,13 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://stackfit.es/pre-entreno/evobomb-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/pre-entreno/l-arginina-alfa-cetoglutarato-aakg-en-polvo-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/pre-entreno/evopump-en-polvo-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://stackfit.es/pre-entreno/alpha-pre-entreno-myprotein/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://stackfit.es/pre-entreno/beta-alanina-carnosyn-en-polvo-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-vegana/proteina-de-arroz-integral-concentrada-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-vegana/proteina-de-guisante-aislada-2-0-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/evobeef-2-0-hidrolizado-de-carne-leucina-extra-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://stackfit.es/proteina-vegana/aislado-de-proteina-de-guisante-myprotein/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/aislado-de-proteina-de-leche-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-vegana/evopro-vegan-mezcla-proteinas-premium-digezyme-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/evocasein-2-0-caseina-micelar-digezyme-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/caseina-micelar-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/evowhey-oats-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/evoegg-2-0-albumina-de-huevo-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/albumina-de-huevo-en-polvo-hsn/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -745,37 +541,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://stackfit.es/proteina-whey/caseinato-de-calcio-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/evonative-casein-lacprodan-micelpure-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/caseina-nativa-lacprodan-micelpure-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/evopro-mezcla-proteinas-premium-digezyme-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://stackfit.es/proteina-whey/caseina-de-liberacion-lenta-myprotein/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-vegana/proteina-de-garbanzo-hsn/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -787,25 +553,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://stackfit.es/proteina-vegana/proteina-de-semilla-de-calabaza-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/evowhey-protein-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/evowhey-protein-sin-edulcorantes-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/golden-protein-hsn/</loc>
+    <loc>https://stackfit.es/proteina-whey/impact-whey-protein-myprotein/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -817,49 +565,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://stackfit.es/proteina-whey/100-proteina-de-suero-hidrolizado-aislada-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/aislado-de-proteina-hidrolizada-clear-whey-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/keto-whey-protein-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/evoexcel-whey-protein-isolate-concentrate-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/100-whey-protein-concentrate-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://stackfit.es/proteina-whey/impact-whey-protein-milkshake-myprotein/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/evohydro-2-0-hydro-whey-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/evoclear-hydro-hsn/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -877,31 +583,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://stackfit.es/proteina-whey/impact-whey-isolate-myprotein/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://stackfit.es/proteina-whey/clear-whey-protein-y-colageno-myprotein/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/evolate-2-0-whey-isolate-cfm-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/100-whey-protein-isolate-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/evolate-2-0-sin-edulcorantes-whey-isolate-cfm-hsn/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -925,19 +607,13 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://stackfit.es/proteina-whey/cafe-proteico-sin-edulcorantes-cafefitconq-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://stackfit.es/proteina-whey/essential-whey-protein-myprotein/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://stackfit.es/proteina-vegana/evoclear-hydro-vegan-hsn/</loc>
+    <loc>https://stackfit.es/proteina-whey/impact-whey-isolate-myprotein/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -950,24 +626,6 @@
   </url>
   <url>
     <loc>https://stackfit.es/proteina-whey/the-whey-myprotein/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/evopept-2-0-peptopro-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/peptopro-hidrolizado-de-caseina-en-polvo-hsn/</loc>
-    <lastmod>2026-11-30</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://stackfit.es/proteina-whey/evobasic-whey-hsn/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

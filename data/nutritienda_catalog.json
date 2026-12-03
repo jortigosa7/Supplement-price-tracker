@@ -1630,5 +1630,17 @@
   "https://www.nutritienda.com/es/monster-energy/monster-energy": {
     "categoria": "Pre-Entreno",
     "first_seen": "2026-11-30"
+  },
+  "https://www.nutritienda.com/es/infisport/iso-pro-t": {
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-03"
+  },
+  "https://www.nutritienda.com/es/infisport/iso-whey-leucina-800g": {
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-03"
+  },
+  "https://www.nutritienda.com/es/vitobest/creatina-premium-cr-ystalpure-30-sticks-x-3g": {
+    "categoria": "Creatina",
+    "first_seen": "2026-12-03"
   }
 }
