@@ -204528,12 +204528,6 @@
     "tienda": "HSN"
   },
   {
-    "producto_id": "myprotein-clear-whey-isolate-260g-myprotein",
-    "fecha": "2026-11-20",
-    "precio": 5.0,
-    "tienda": "MyProtein"
-  },
-  {
     "producto_id": "caseina-nativa-lacprodan-micelpure-2kg-desconocida",
     "fecha": "2026-11-20",
     "precio": 39.99,
@@ -206734,12 +206728,6 @@
     "fecha": "2026-11-23",
     "precio": 37.8,
     "tienda": "HSN"
-  },
-  {
-    "producto_id": "myprotein-clear-whey-isolate-260g-myprotein",
-    "fecha": "2026-11-23",
-    "precio": 5.0,
-    "tienda": "MyProtein"
   },
   {
     "producto_id": "albumina-de-huevo-en-polvo-2kg-desconocida",

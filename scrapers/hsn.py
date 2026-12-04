@@ -266,11 +266,23 @@ def _scrape_detalle(url: str, nombre: str) -> dict:
     enrichment: dict = {}
 
     # ── Rating e imagen desde JSON-LD ──────────────────────────────────────
+    # HSN usa @type="Product" (antes) o @type=["ProductGroup","DietarySupplement"]
+    # (desde nov 2026). Aceptar cualquier nodo del JSON-LD que tenga aggregateRating.
     for script in soup.find_all("script", type="application/ld+json"):
         try:
             data = json.loads(script.string or "")
-            if data.get("@type") == "Product":
-                agg = data.get("aggregateRating", {})
+            # Normalizar: si es lista, aplanar; si tiene @graph, iterar sobre él
+            nodes = []
+            if isinstance(data, list):
+                nodes = data
+            elif isinstance(data, dict):
+                nodes = data.get("@graph", [data])
+            for node in nodes:
+                if not isinstance(node, dict):
+                    continue
+                if "aggregateRating" not in node:
+                    continue
+                agg = node.get("aggregateRating", {})
                 rv = agg.get("ratingValue")
                 rc = agg.get("reviewCount")
                 if rv:
@@ -278,12 +290,14 @@ def _scrape_detalle(url: str, nombre: str) -> dict:
                 if rc:
                     enrichment["store_rating_count"] = int(rc)
                     enrichment["store_rating_url"] = url
-                img = data.get("image")
+                img = node.get("image")
                 if img:
                     img_url = img if isinstance(img, str) else (img[0] if img else None)
                     if img_url and "hsn_highlight" not in img_url:
                         enrichment["imagen_url"] = img_url
-                break
+                break  # primer nodo con aggregateRating es suficiente
+            if "store_rating_count" in enrichment:
+                break  # ya tenemos rating, no seguir buscando en más scripts
         except Exception:
             pass
 

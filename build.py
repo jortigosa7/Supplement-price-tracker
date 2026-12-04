@@ -5202,7 +5202,22 @@ if __name__ == "__main__":
                 print(f"     antes : {_id_ant}")
                 print(f"     ahora : {_id_nuevo}")
 
-    # 2b. Aplicar links de afiliado HSN
+    # 2b. Preservar store_rating del build anterior cuando el scraper no extrae uno nuevo.
+    # Protege contra cambios en el HTML de HSN (u otras tiendas) que rompan la extracción
+    # en silencio: sin este fallback, 56 páginas de producto caen de un build al siguiente.
+    _n_rating_recuperado = 0
+    for _p in productos_web:
+        if (_p.get("store_rating_count") or 0) == 0:
+            _prev = _old_by_id.get(_p["id"])
+            if _prev and (_prev.get("store_rating_count") or 0) > 0:
+                _p["store_rating"]       = _prev["store_rating"]
+                _p["store_rating_count"] = _prev["store_rating_count"]
+                _p["store_rating_url"]   = _prev.get("store_rating_url")
+                _n_rating_recuperado += 1
+    if _n_rating_recuperado:
+        print(f"   ⚠️  {_n_rating_recuperado} producto(s) sin valoración nueva: se conserva la del build anterior")
+
+    # 2c. Aplicar links de afiliado HSN
     print("\n🔗 Aplicando links de afiliado...")
     productos_web = aplicar_afiliados_hsn(productos_web)
     productos_web = aplicar_afiliados_awin(productos_web)

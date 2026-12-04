@@ -735,6 +735,48 @@ def _check_fechas_scrape(fechas_por_tienda: dict) -> list[str]:
     return errores
 
 
+# ── Check cobertura de store_rating por tienda ───────────────────────────────
+
+def _check_rating_cobertura(productos_web: list[dict], stats_ant: dict) -> list[str]:
+    """
+    Falla si la cobertura de store_rating_count de una tienda baja más del 50 %
+    respecto al build anterior. Detecta cambios en el HTML del scraper que rompen
+    la extracción de valoraciones en silencio.
+    Solo se evalúan tiendas con al menos 5 productos en el build actual.
+    """
+    from collections import defaultdict
+    con_rating: dict[str, int] = defaultdict(int)
+    total_tienda: dict[str, int] = defaultdict(int)
+    for p in productos_web:
+        t = p.get("tienda_mas_barata", "")
+        if not t:
+            continue
+        total_tienda[t] += 1
+        if (p.get("store_rating_count") or 0) > 0:
+            con_rating[t] += 1
+
+    cobertura_act = {
+        t: con_rating[t] / total_tienda[t]
+        for t in total_tienda if total_tienda[t] >= 5
+    }
+    cobertura_ant = stats_ant.get("rating_cobertura_por_tienda", {})
+
+    errores = []
+    for tienda, cob_act in cobertura_act.items():
+        cob_prev = cobertura_ant.get(tienda)
+        if cob_prev is None:
+            continue
+        if cob_prev > 0 and cob_act < cob_prev * 0.5:
+            errores.append(
+                f"[CHECK RATING] {tienda}: cobertura de valoraciones bajó de "
+                f"{cob_prev*100:.0f}% a {cob_act*100:.0f}% "
+                f"({con_rating[tienda]}/{total_tienda[tienda]} productos con rating).\n"
+                f"  Probable causa: cambio en el HTML del scraper que rompe la extracción.\n"
+                f"  Acción: revisar scrapers/{tienda.lower()}.py::_scrape_detalle."
+            )
+    return errores, cobertura_act
+
+
 # ── Check scrape stats: fallback Prozis consecutivo ──────────────────────────
 
 def _check_scrape_stats() -> list[str]:
@@ -1127,15 +1169,18 @@ def run_all_checks(
     sitemap  = Path(docs_dir) / "sitemap.xml"
     n_sitemap = sitemap.read_text(encoding="utf-8").count("<url>") if sitemap.exists() else 0
 
+    _rating_errores, _rating_cobertura = _check_rating_cobertura(productos_web, stats_ant)
+
     stats_act = {
-        "fecha":              str(date.today()),
-        "total_productos":    len(productos_web),
-        "por_tienda":         por_tienda,
-        "n_comparaciones":    n_comparaciones,
-        "grupos_multitienda": grupos_multitienda,
-        "n_sitemap":          n_sitemap,
-        "ids":                sorted(ids_act),
-        "slugs":              sorted(slugs_act),
+        "fecha":                       str(date.today()),
+        "total_productos":             len(productos_web),
+        "por_tienda":                  por_tienda,
+        "n_comparaciones":             n_comparaciones,
+        "grupos_multitienda":          grupos_multitienda,
+        "n_sitemap":                   n_sitemap,
+        "ids":                         sorted(ids_act),
+        "slugs":                       sorted(slugs_act),
+        "rating_cobertura_por_tienda": _rating_cobertura,
     }
 
     # ── Ejecutar todos los checks ─────────────────────────────────────────
@@ -1143,6 +1188,7 @@ def run_all_checks(
     errores += _check_redirects(docs_dir)
     errores += _check_enlaces_internos(docs_dir)
     errores += _check_por_tienda(por_tienda, stats_ant.get("por_tienda", {}), productos_web=productos_web)
+    errores += _rating_errores
     errores += _check_metricas(stats_act, stats_ant)
     errores += _check_pares_sin_cobertura(ids_faltantes_gen or [], docs_dir)
     errores += _check_desconocido(docs_dir, productos_web)
