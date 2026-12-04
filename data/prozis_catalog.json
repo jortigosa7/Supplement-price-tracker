@@ -638,5 +638,15 @@
     "nombre": "3 x Sachet Whey Protein Fusion 30g",
     "categoria": "Proteinas Whey",
     "first_seen": "2026-11-16"
+  },
+  "https://www.prozis.com/es/es/prozis/100-real-whey-protein-20-servings": {
+    "nombre": "100% Real Whey Protein - 20 servings",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
+  },
+  "https://www.prozis.com/es/es/prozis/pre-workout-protein-mug-cake-400g": {
+    "nombre": "Pre-workout Protein Mug Cake 400g",
+    "categoria": "Pre-Entreno",
+    "first_seen": "2026-12-04"
   }
 }

@@ -264,11 +264,6 @@
     "categoria": "Pre-Entreno",
     "first_seen": "2026-10-07"
   },
-  "https://www.myprotein.es/p/nutricion-deportiva/hmb-comprimidos/10636952/": {
-    "nombre": "HMB Comprimidos",
-    "categoria": "Pre-Entreno",
-    "first_seen": "2026-10-07"
-  },
   "https://www.myprotein.es/p/nutricion-deportiva/crema-de-arroz/13337581/": {
     "nombre": "Crema de arroz 2.6kg",
     "categoria": "Proteinas Whey",
@@ -593,5 +588,110 @@
     "nombre": "Gominolas de creatina sin azúcar",
     "categoria": "Creatina",
     "first_seen": "2026-11-20"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-essential-whey-vanilla-30-servings-750g/17784508/": {
+    "nombre": "Myprotein Essential Whey, Vanilla, 30 Servings, 750g",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-the-whey-french-vanilla-60-servings-we/15053475/": {
+    "nombre": "Myprotein THE Whey, French Vanilla, 60 servings (WE)",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-the-whey-v2-strawberry-60-servings/12968620/": {
+    "nombre": "Myprotein THE Whey V2, Strawberry, 60 servings",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-impact-diet-whey-chocolate-coconut-1kg/13181486/": {
+    "nombre": "Myprotein Impact Diet Whey, Chocolate Coconut, 1kg",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-impact-diet-whey-banana-1kg/12932118/": {
+    "nombre": "Myprotein Impact Diet Whey, Banana, 1kg",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-the-whey-french-vanilla-30-servings-we/15053476/": {
+    "nombre": "Myprotein THE Whey, French Vanilla, 30 servings (WE)",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-impact-diet-whey-banana-2.5kg/12932119/": {
+    "nombre": "Myprotein Impact Diet Whey, Banana, 2.5kg",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-impact-diet-whey-cookies-cream-2.5kg/11314033/": {
+    "nombre": "Myprotein Impact Diet Whey, Cookies & Cream, 2.5kg",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-impact-diet-whey-chocolate-mint-420g/15790123/": {
+    "nombre": "Myprotein Impact Diet Whey, Chocolate Mint, 420g",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-pro-the-whey-strawberry-v2-30-servings/12968619/": {
+    "nombre": "Myprotein PRO THE Whey, Strawberry V2, 30 servings",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-the-whey-v2-banana-30-servings/12968637/": {
+    "nombre": "Myprotein THE Whey V2, Banana, 30 servings",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-impact-diet-whey-strawberry-shortcake-420g/15790124/": {
+    "nombre": "Myprotein Impact Diet Whey, Strawberry Shortcake, 420g",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-impact-diet-whey-cookies-cream-5kg/11334293/": {
+    "nombre": "Myprotein Impact Diet Whey, Cookies & Cream, 5kg",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-impact-diet-whey-banana-5kg/12932120/": {
+    "nombre": "Myprotein Impact Diet Whey, Banana, 5kg",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/myvegan-pea-protein-isolate-salted-caramel-500g/14022823/": {
+    "nombre": "Myvegan Pea Protein Isolate, Salted Caramel, 500g",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-impact-diet-whey-unflavoured-5kg/11334305/": {
+    "nombre": "Myprotein Impact Diet Whey, Unflavoured, 5kg",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-impact-diet-whey-cafe-latte-2.5kg/11334298/": {
+    "nombre": "Myprotein Impact Diet Whey, Café Latte, 2.5kg",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-impact-diet-whey-unflavoured-2.5kg/11334304/": {
+    "nombre": "Myprotein Impact Diet Whey, Unflavoured, 2.5kg",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-impact-diet-whey-cafe-latte-1kg/11334297/": {
+    "nombre": "Myprotein Impact Diet Whey, Café Latte, 1kg",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-impact-diet-whey-chocolate-mint-5kg/11334290/": {
+    "nombre": "Myprotein Impact Diet Whey, Chocolate Mint, 5kg",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-impact-diet-whey-unflavoured-1kg/11334303/": {
+    "nombre": "Myprotein Impact Diet Whey, Unflavoured, 1kg",
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-04"
   }
 }
