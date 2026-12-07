@@ -574,5 +574,11 @@
     "categoria": "Pre-Entreno",
     "protein_subtype": null,
     "first_seen": "2026-11-13"
+  },
+  "https://www.hsnstore.com/marcas/raw-series/alcar-acetil-l-carnitina-en-polvo": {
+    "nombre": "ALCAR (acetil L-carnitina) en polvo",
+    "categoria": "Pre-Entreno",
+    "protein_subtype": null,
+    "first_seen": "2026-12-07"
   }
 }

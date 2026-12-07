@@ -83,6 +83,18 @@
       "tienda": "MyProtein",
       "precio": 33.99,
       "fecha": "2026-11-27"
+    },
+    {
+      "id": "aakg-500g-desconocida",
+      "tienda": "MyProtein",
+      "precio": 19.99,
+      "fecha": "2026-12-07"
+    },
+    {
+      "id": "clear-whey-protein-y-colageno-1kg-desconocida",
+      "tienda": "MyProtein",
+      "precio": 49.99,
+      "fecha": "2026-12-07"
     }
   ]
 }

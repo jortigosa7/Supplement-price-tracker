@@ -1,5 +1,56 @@
 {
-  "fecha": "2026-12-04",
+  "fecha": "2026-12-07",
   "ofertas_url": "https://stackfit.es/ofertas/",
-  "minimos": []
+  "minimos": [
+    {
+      "id": "aakg-500g-desconocida",
+      "nombre": "AAKG 500 g",
+      "categoria": "pre-entreno",
+      "tienda": "MyProtein",
+      "fecha": "2026-12-07",
+      "peso_kg": 0.5,
+      "precio_por_kg": 39.98,
+      "valoraciones": 540,
+      "url_afiliado": "https://www.awin1.com/cread.php?awinmid=10603&awinaffid=2845182&ued=https%3A%2F%2Fwww.myprotein.es%2Fp%2Fnutricion-deportiva%2Faakg%2F10529763%2F%3Fvariation%3D10529764",
+      "pagina_url": "/pre-entreno/aakg-myprotein/",
+      "interes": 78.4,
+      "puesto": 1,
+      "puesto_total": 3,
+      "puesto_texto": "la 1.ª arginina más barata por €/kg de las 3 que seguimos",
+      "precio": 19.99,
+      "precio_habitual": 27.99,
+      "minimo_anterior": 25.49,
+      "rebaja_pct": 28.6,
+      "es_record": true,
+      "dias_historial": 77,
+      "n_fechas": 22,
+      "desde": "2026-12-07",
+      "pagina_url_abs": "https://stackfit.es/pre-entreno/aakg-myprotein/"
+    },
+    {
+      "id": "clear-whey-protein-y-colageno-1kg-desconocida",
+      "nombre": "Clear Whey Protein y Colágeno 1 kg",
+      "categoria": "proteina-whey",
+      "tienda": "MyProtein",
+      "fecha": "2026-12-07",
+      "peso_kg": 1.0,
+      "precio_por_kg": 49.99,
+      "valoraciones": 56,
+      "url_afiliado": "https://www.awin1.com/cread.php?awinmid=10603&awinaffid=2845182&ued=https%3A%2F%2Fwww.myprotein.es%2Fp%2Fnutricion-deportiva%2Fclear-whey-protein-y-colageno%2F17263290%2F%3Fvariation%3D17263291",
+      "pagina_url": "/proteina-whey/clear-whey-protein-y-colageno-myprotein/",
+      "interes": 16.6,
+      "puesto": 4,
+      "puesto_total": 11,
+      "puesto_texto": "la 4.ª clear whey más barata por €/kg de las 11 que seguimos",
+      "precio": 49.99,
+      "precio_habitual": 54.99,
+      "minimo_anterior": 49.99,
+      "rebaja_pct": 9.1,
+      "es_record": false,
+      "dias_historial": 77,
+      "n_fechas": 35,
+      "desde": "2026-12-07",
+      "pagina_url_abs": "https://stackfit.es/proteina-whey/clear-whey-protein-y-colageno-myprotein/"
+    }
+  ]
 }
