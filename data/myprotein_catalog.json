@@ -698,5 +698,10 @@
     "nombre": "Myprotein THE Whey V2, Cookies and Cream, 60 servings",
     "categoria": "Proteinas Whey",
     "first_seen": "2026-12-07"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/impact-eaa/11985042/": {
+    "nombre": "Impact EAA",
+    "categoria": "Pre-Entreno",
+    "first_seen": "2026-12-09"
   }
 }
