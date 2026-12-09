@@ -353,12 +353,62 @@ def _scrape_detalle(url: str, nombre: str) -> dict:
     return enrichment
 
 
+def _es_agotado(html: str, opciones: list[tuple[float, str]]) -> bool:
+    """
+    Determina si un producto está agotado mirando isSalable por opción en el JSON.
+    Solo devuelve True si TODAS las opciones no-pack tienen "isSalable":false.
+    Si no se puede determinar (ninguna opción encontrada en el JSON), devuelve False.
+    """
+    if not opciones:
+        return False
+
+    total_no_pack = 0
+    no_vendibles = 0
+
+    for _peso_kg, option_id in opciones:
+        if not option_id:
+            continue
+        needle = f'"id":"{option_id}"'
+        idx = html.find(needle)
+        if idx == -1:
+            continue
+
+        # Localizar la llave de apertura { de este objeto JSON
+        start = html.rfind('{', max(0, idx - 5), idx)
+        if start == -1:
+            start = idx
+
+        # Encontrar la llave de cierre } contando profundidad de llaves
+        depth = 0
+        end = min(len(html), start + 600)
+        for i in range(start, end):
+            c = html[i]
+            if c == '{':
+                depth += 1
+            elif c == '}':
+                depth -= 1
+                if depth == 0:
+                    end = i + 1
+                    break
+        fragmento = html[start:end]
+
+        if '"isPack":true' in fragmento:
+            continue  # opciones de pack no cuentan
+        total_no_pack += 1
+        if '"isSalable":false' in fragmento:
+            no_vendibles += 1
+
+    if total_no_pack == 0:
+        return False  # no se pudo determinar → no agotado por defecto
+    return no_vendibles == total_no_pack
+
+
 def _obtener_precio_peso_fresco(url: str) -> tuple[float | None, float | None, bool]:
     """
     Hace SIEMPRE una petición fresca a la ficha de detalle de HSN.
     Devuelve (peso_kg, precio_eur, agotado).
 
-    agotado=True cuando isSalable:false en la ficha (producto sin stock).
+    agotado=True cuando TODAS las opciones no-pack tienen isSalable:false.
 
     Actualiza la caché con el HTML descargado para que _scrape_detalle() lo
     reutilice sin petición adicional.
@@ -372,10 +422,9 @@ def _obtener_precio_peso_fresco(url: str) -> tuple[float | None, float | None, b
     html = r.text
     save_cache("hsn", url, html)
 
-    agotado = '"isSalable":false' in html
-
     soup = BeautifulSoup(html, "html.parser")
     opciones = _extraer_todas_opciones_select(soup)
+    agotado = _es_agotado(html, opciones)
     if not opciones:
         return None, None, agotado
 
