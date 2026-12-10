@@ -1,9 +1,9 @@
 {
-  "fecha": "2026-12-09",
-  "total_productos": 527,
+  "fecha": "2026-12-10",
+  "total_productos": 526,
   "por_tienda": {
     "HSN": 81,
-    "MyProtein": 53,
+    "MyProtein": 52,
     "Nutritienda": 296,
     "Prozis": 93,
     "Hivital": 5
@@ -195,7 +195,6 @@
     "crea-caps-250-caps-250caps-scitec-nutrition",
     "creage-creatina-hcl-120-caps-musclecore-rendimiento-120caps-amix",
     "creamap-gfs-sabor-naranja-200g-vitobest",
-    "creatina-3-en-1-colageno-electrolitos-240g-desconocida",
     "creatina-3000-mg-1kg-hivital",
     "creatina-300g-infisport",
     "creatina-306g-cellucor",
@@ -249,7 +248,7 @@
     "energy-storm-300g-beverly-nutrition",
     "epo-core-vo2-max-120-caps-120caps-amix",
     "essential-bcaa-4-1-1-neutro-250g-myprotein",
-    "essential-whey-protein-750g-desconocida",
+    "essential-whey-protein-2-25kg-desconocida",
     "evo-2-1-1-bcaa-s-2-1-1-vitaminas-b6-y-b12-desconocida",
     "evo-4-1-1-bcaa-s-4-1-1-vitaminas-b6-y-b12-desconocida",
     "evo-4-1-1-bcaa-s-instantaneos-en-polvo-1kg-desconocida",
@@ -324,7 +323,7 @@
     "impact-eaa-1kg-desconocida",
     "impact-plant-protein-2-79kg-desconocida",
     "impact-pre-entreno-venom-440g-desconocida",
-    "impact-whey-isolate-2-88kg-desconocida",
+    "impact-whey-isolate-410g-desconocida",
     "impact-whey-isolate-milkshake-2-88kg-desconocida",
     "impact-whey-isolate-milkshake-krispy-kreme-960g-desconocida",
     "impact-whey-protein-1kg-myprotein",
@@ -343,6 +342,7 @@
     "iso-whey-clear-1025g-scitec-nutrition",
     "iso-zero-cfm-bolsa-800g-life-pro-nutrition",
     "isolate-cfm-zero-1kg-vitobest",
+    "isolate-whey-100-cfm-908g-de-weider-weider",
     "isopro-cfm-provon-500g-quamtrax",
     "isowhey-907g-quamtrax",
     "jack3d-45-servicios-usp-labs-nutritienda-315g-usp-labs",
@@ -536,8 +536,7 @@
     "zero-creatine-150g-desconocida",
     "zero-creatine-300g-desconocida",
     "zero-diet-whey-1500g-desconocida",
-    "zero-diet-whey-750g-desconocida",
-    "zero-isolated-whey-910g-bigman"
+    "zero-diet-whey-750g-desconocida"
   ],
   "slugs": [
     "100-black-bol-bcaa-powder-450g-best-body-nutrition",
@@ -724,7 +723,6 @@
     "crea-caps-250-caps-250caps-scitec-nutrition",
     "creage-creatina-hcl-120-caps-musclecore-rendimiento-120caps",
     "creamap-gfs-sabor-naranja-200g-vitobest",
-    "creatina-3-en-1-colageno-electrolitos-240g-myprotein",
     "creatina-3000-mg-1kg-hivital",
     "creatina-300g-infisport",
     "creatina-306g-cellucor",
@@ -778,7 +776,7 @@
     "energy-storm-300g-beverly-nutrition",
     "epo-core-vo2-max-120-caps-120caps-amix",
     "essential-bcaa-4-1-1-neutro-250g-myprotein",
-    "essential-whey-protein-750g-myprotein",
+    "essential-whey-protein-2-25kg-myprotein",
     "evo-2-1-1-bcaa-s-2-1-1-vitaminas-b6-y-b12-hsn",
     "evo-4-1-1-bcaa-s-4-1-1-vitaminas-b6-y-b12-hsn",
     "evo-4-1-1-bcaa-s-instantaneos-en-polvo-1kg-hsn",
@@ -853,7 +851,7 @@
     "impact-eaa-1kg-myprotein",
     "impact-plant-protein-2-79kg-myprotein",
     "impact-pre-entreno-venom-440g-myprotein",
-    "impact-whey-isolate-2-88kg-myprotein",
+    "impact-whey-isolate-410g-myprotein",
     "impact-whey-isolate-milkshake-2-88kg-myprotein",
     "impact-whey-isolate-milkshake-krispy-kreme-960g-myprotein",
     "impact-whey-protein-1kg-myprotein",
@@ -872,6 +870,7 @@
     "iso-whey-clear-1025g-scitec-nutrition",
     "iso-zero-cfm-bolsa-800g-life-pro-nutrition",
     "isolate-cfm-zero-1kg-vitobest",
+    "isolate-whey-100-cfm-908g-de-weider",
     "isopro-cfm-provon-500g-quamtrax",
     "isowhey-907g-quamtrax",
     "jack3d-45-servicios-usp-labs-nutritienda-315g",
@@ -1065,12 +1064,11 @@
     "zero-creatine-150g-prozis",
     "zero-creatine-300g-prozis",
     "zero-diet-whey-1500g-prozis",
-    "zero-diet-whey-750g-prozis",
-    "zero-isolated-whey-910g-bigman"
+    "zero-diet-whey-750g-prozis"
   ],
   "rating_cobertura_por_tienda": {
     "HSN": 0.9876543209876543,
-    "MyProtein": 0.8301886792452831,
+    "MyProtein": 0.8461538461538461,
     "Nutritienda": 0.511864406779661,
     "Prozis": 1.0,
     "Hivital": 0.0
