@@ -596,7 +596,11 @@ def _regla_exclusion_flat(nombre: str, cat_norm: str, precio_eur) -> str | None:
 
     if re.search(r'\bsample\b|\(muestra\)|\bmuestra\b', n):
         return 'muestra'
-    if precio_eur and precio_eur < 3.0 and re.search(r'\bgel\b|\bshot\b|\bsachet\b', n):
+    # Geles: siempre fuera. MyProtein vende el gel suelto (2,55 €) o en caja (14,99 €) con
+    # el mismo nombre "50g", así que el €/kg sale ×6 (dic 2026: build rojo por SPARK_MIN).
+    if re.search(r'\bgel\b', n):
+        return 'gel'
+    if precio_eur and precio_eur < 3.0 and re.search(r'\bshot\b|\bsachet\b', n):
         return 'monodosis_barata'
     if re.search(r'\bpack\b|\bbundle\b|\bcombo\b|\bregalo\b', n):
         return 'pack'
