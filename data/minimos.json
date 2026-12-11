@@ -7,7 +7,7 @@
       "nombre": "AAKG 500 g",
       "categoria": "pre-entreno",
       "tienda": "MyProtein",
-      "fecha": "2026-12-10",
+      "fecha": "2026-12-11",
       "peso_kg": 0.5,
       "precio_por_kg": 39.98,
       "valoraciones": 540,
@@ -22,8 +22,8 @@
       "minimo_anterior": 25.49,
       "rebaja_pct": 28.6,
       "es_record": true,
-      "dias_historial": 80,
-      "n_fechas": 24,
+      "dias_historial": 81,
+      "n_fechas": 25,
       "desde": "2026-12-07",
       "pagina_url_abs": "https://stackfit.es/pre-entreno/aakg-myprotein/"
     }

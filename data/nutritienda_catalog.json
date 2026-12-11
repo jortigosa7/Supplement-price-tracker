@@ -1642,5 +1642,9 @@
   "https://www.nutritienda.com/es/vitobest/creatina-premium-cr-ystalpure-30-sticks-x-3g": {
     "categoria": "Creatina",
     "first_seen": "2026-12-03"
+  },
+  "https://www.nutritienda.com/es/myprotein/impact-whey-isolate": {
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-11"
   }
 }
