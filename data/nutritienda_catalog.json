@@ -1646,5 +1646,21 @@
   "https://www.nutritienda.com/es/myprotein/impact-whey-isolate": {
     "categoria": "Proteinas Whey",
     "first_seen": "2026-12-11"
+  },
+  "https://www.nutritienda.com/es/nutrisport/mega-protein-whey-5-fresa-900g": {
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-16"
+  },
+  "https://www.nutritienda.com/es/mega-plus/creatina-concept-500g": {
+    "categoria": "Creatina",
+    "first_seen": "2026-12-16"
+  },
+  "https://www.nutritienda.com/es/nutrisport/recovery-bcaa-3000mg-manzana-con-cafeina-330-ml": {
+    "categoria": "BCAA",
+    "first_seen": "2026-12-16"
+  },
+  "https://www.nutritienda.com/es/nutrisport/recovery-bcaa-5000mg-lima-limon-sin-cafeina-330-ml": {
+    "categoria": "BCAA",
+    "first_seen": "2026-12-16"
   }
 }
