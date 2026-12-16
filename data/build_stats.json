@@ -1,9 +1,9 @@
 {
   "fecha": "2026-12-16",
-  "total_productos": 519,
+  "total_productos": 520,
   "por_tienda": {
     "HSN": 81,
-    "MyProtein": 50,
+    "MyProtein": 51,
     "Nutritienda": 298,
     "Prozis": 86,
     "Hivital": 5
@@ -388,6 +388,7 @@
     "mutant-creakong-300g-mutant",
     "mutant-hardcore-whey-2-27kg-proteina-premium-mutant",
     "mutant-madness-potencia-tus-entrenamientos-225g-mutant",
+    "myprotein-clear-whey-isolate-260g-myprotein",
     "n-o-shox-1320g-desconocida",
     "natural-real-whey-isolate-1814g-desconocida",
     "natural-real-whey-isolate-907g-desconocida",
@@ -909,6 +910,7 @@
     "mutant-creakong-300g",
     "mutant-hardcore-whey-2-27kg-proteina-premium",
     "mutant-madness-potencia-tus-entrenamientos-225g",
+    "myprotein-clear-whey-isolate-260g",
     "n-o-shox-1320g-prozis",
     "natural-real-whey-isolate-1814g-prozis",
     "natural-real-whey-isolate-907g-prozis",
@@ -1054,7 +1056,7 @@
   ],
   "rating_cobertura_por_tienda": {
     "HSN": 0.9876543209876543,
-    "MyProtein": 0.86,
+    "MyProtein": 0.8431372549019608,
     "Nutritienda": 0.5151515151515151,
     "Prozis": 0.9883720930232558,
     "Hivital": 0.0

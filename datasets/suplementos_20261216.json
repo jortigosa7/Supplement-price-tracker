@@ -15082,6 +15082,34 @@
     "url_variante":null
   },
   {
+    "nombre":"Myprotein Clear Whey Isolate 260g",
+    "marca":"",
+    "categoria":"Proteinas Whey",
+    "precio_eur":13.99,
+    "peso_kg":0.26,
+    "precio_por_kg":53.81,
+    "tienda":"MyProtein",
+    "url":"https:\/\/www.myprotein.es\/p\/nutricion-deportiva\/myprotein-clear-whey-isolate\/12608168\/",
+    "imagen_url":"https:\/\/main.thgimages.com?url=https:\/\/static.thcdn.com\/productimg\/original\/12608170-1645353913271741.jpg&format=webp&width=1500&height=1500&fit=cover",
+    "fecha_scraping":"2026-12-16",
+    "protein_per_serving_g":null,
+    "serving_size_g":null,
+    "servings_per_container":null,
+    "sweetener_free":null,
+    "flavors_available":[
+      "Té de Melocotón",
+      "Naranja y  Mango"
+    ],
+    "store_rating":null,
+    "store_rating_count":null,
+    "store_rating_url":null,
+    "protein_subtype":null,
+    "_precio_fresco":true,
+    "agotado":null,
+    "sin_precio":null,
+    "url_variante":"https:\/\/www.myprotein.es\/p\/nutricion-deportiva\/myprotein-clear-whey-isolate\/12608168\/?variation=12608172"
+  },
+  {
     "nombre":"AMIX Evolution Isolate - Proteína Aislada Premium 1000g",
     "marca":"Amix Nutrition",
     "categoria":"Proteinas Whey",

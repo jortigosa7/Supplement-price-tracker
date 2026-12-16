@@ -1,7 +1,7 @@
 {
   "last_updated": "2026-12-16",
   "site": "StackFit",
-  "total": 519,
+  "total": 520,
   "grupos_multitienda": 1,
   "products": [
     {
@@ -21406,6 +21406,55 @@
       "coste_mes": null,
       "spark_svg": "<svg viewBox=\"0 0 80 28\" width=\"80\" height=\"28\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><polyline points=\"0.0,0.0 0.87,0.0 1.74,0.0 2.61,2.65 3.48,2.65 4.35,2.65 5.22,2.65 6.09,2.65 6.96,2.65 7.83,2.65 8.7,2.65 9.57,2.65 10.43,2.65 11.3,2.65 12.17,2.65 13.04,2.65 13.91,2.65 14.78,2.65 15.65,2.65 16.52,2.65 17.39,2.65 18.26,2.65 19.13,2.65 20.0,2.65 20.87,2.65 21.74,8.98 22.61,8.98 23.48,8.98 24.35,2.65 25.22,2.65 26.09,2.65 26.96,8.98 27.83,8.98 28.7,8.98 29.57,2.65 30.43,2.65 31.3,2.65 32.17,2.65 33.04,2.65 33.91,2.65 34.78,2.65 35.65,2.65 36.52,2.65 37.39,2.65 38.26,8.98 39.13,8.98 40.0,8.98 40.87,2.65 41.74,2.65 42.61,2.65 43.48,15.32 44.35,15.32 45.22,15.32 46.09,8.98 46.96,8.98 47.83,8.98 48.7,8.98 49.57,8.98 50.43,8.98 51.3,8.98 52.17,8.98 53.04,8.98 53.91,2.65 54.78,2.65 55.65,2.65 56.52,8.98 57.39,8.98 58.26,8.98 59.13,8.98 60.0,8.98 60.87,8.98 61.74,15.32 62.61,15.32 63.48,15.32 64.35,15.32 65.22,15.32 66.09,15.32 66.96,15.32 67.83,15.32 68.7,18.49 69.57,18.49 70.43,18.49 71.3,18.49 72.17,18.49 73.04,28.0 73.91,28.0 74.78,28.0 75.65,28.0 76.52,28.0 77.39,28.0 78.26,28.0 79.13,2.65 80.0,2.65\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"80.0\" cy=\"2.65\" r=\"2.5\" fill=\"#22c55e\"/></svg>",
       "spark_min": 31.74
+    },
+    {
+      "id": "myprotein-clear-whey-isolate-260g-myprotein",
+      "nombre_normalizado": "Myprotein Clear Whey Isolate 260g",
+      "categoria": "proteina-whey",
+      "categoria_display": "Proteína Whey",
+      "marca": "MyProtein",
+      "peso_kg": 0.26,
+      "precio_por_kg_min": 53.81,
+      "precio_min": 13.99,
+      "tienda_mas_barata": "MyProtein",
+      "imagen_url": "https://main.thgimages.com?url=https://static.thcdn.com/productimg/original/12608170-1645353913271741.jpg&format=webp&width=1500&height=1500&fit=cover",
+      "precios": [
+        {
+          "tienda": "MyProtein",
+          "precio_eur": 13.99,
+          "url_afiliado": "https://www.awin1.com/cread.php?awinmid=10603&awinaffid=2845182&ued=https%3A%2F%2Fwww.myprotein.es%2Fp%2Fnutricion-deportiva%2Fmyprotein-clear-whey-isolate%2F12608168%2F%3Fvariation%3D12608172",
+          "imagen_url": "https://main.thgimages.com?url=https://static.thcdn.com/productimg/original/12608170-1645353913271741.jpg&format=webp&width=1500&height=1500&fit=cover",
+          "en_oferta": false,
+          "precio_original": null,
+          "fecha": "2026-12-16",
+          "_precio_fresco": true,
+          "agotado": null,
+          "sin_precio": null
+        }
+      ],
+      "protein_type": "clear",
+      "protein_per_serving_g": null,
+      "serving_size_g": null,
+      "servings_per_container": null,
+      "sweetener_free": null,
+      "vegan": null,
+      "flavors_available": [
+        "Té de Melocotón",
+        "Naranja y  Mango"
+      ],
+      "store_rating": null,
+      "store_rating_count": null,
+      "store_rating_url": null,
+      "protein_subtype": null,
+      "slug_publico": "myprotein-clear-whey-isolate-260g",
+      "slug_producto": "myprotein-clear-whey-isolate",
+      "nombre_display": "Myprotein Clear Whey Isolate 260 g",
+      "subcategoria_proteina": "whey",
+      "porcentaje_proteina": null,
+      "precio_por_kg_proteina": null,
+      "coste_mes": null,
+      "spark_svg": "<svg viewBox=\"0 0 80 28\" width=\"80\" height=\"28\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><polyline points=\"0.0,0.0 11.43,28.0 22.86,28.0 34.29,28.0 45.71,28.0 57.14,28.0 68.57,28.0 80.0,28.0\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"1.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/><circle cx=\"80.0\" cy=\"28.0\" r=\"2.5\" fill=\"#22c55e\"/></svg>",
+      "spark_min": 53.81
     },
     {
       "id": "finisher-whey-protein-500g-finisher",
