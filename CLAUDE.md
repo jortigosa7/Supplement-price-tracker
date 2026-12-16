@@ -113,7 +113,7 @@ Proteína Whey, Proteína Vegana (subcategoría derivada de proteina-whey), Crea
 - **Scraper Prozis**: no se tocó en el round de mayo 2026, puede seguir con selectores desactualizados.
 - **GitHub Actions**: timeout del job subido a 90 min (nov 2026; un run normal dura 40-47 min). La instalación de Playwright reintenta 2 veces con tope de 5 min y si no, instala Chromium sin dependencias (los mirrors de Ubuntu fallaron el 11 nov). El paso de build tiene `continue-on-error: true` — si build.py sale con error (ej. pares degradados), el workflow commitea y pushea igualmente, y después falla el job para generar notificación.
 - **`añadir_afiliados.py`**: staged y listo, pero con MyProtein ya integrado en build.py tiene menos relevancia. Aún podría usarse para Prozis y Nutritienda si se aprueban.
-- **Prozis**: sin afiliación activa. Scraper puede tener selectores desactualizados.
+- **Prozis**: sin afiliación activa. Scraper puede tener selectores desactualizados. Desde dic 2026 está en `TIENDAS_SOLO_AVISO` (`checks.py`): su fallback (CHECK SCRAPE) y sus datos viejos (CHECK FECHAS) dan aviso y no error, porque el error tumbaba el build y se saltaban los avisos de Telegram (5 de 10 runs entre el 3 y el 16 dic). Sus precios en la web pueden ir desfasados.
 
 ### Decisiones tomadas que no se revisan sin pedir
 
