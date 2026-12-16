@@ -716,6 +716,11 @@ UMBRAL_DIAS_SCRAPE = 7   # días sin datos frescos que disparan error de build
 
 # ── Check fechas de scrape por tienda ─────────────────────────────────────────
 
+# Tiendas sin afiliación cuyo scraper roto solo genera aviso: un error tumba el
+# build y con él los avisos de Telegram, y estas tiendas no dan ingresos (dic 2026).
+TIENDAS_SOLO_AVISO = {"Prozis"}
+
+
 def _check_fechas_scrape(fechas_por_tienda: dict) -> list[str]:
     """Error si alguna tienda lleva más de UMBRAL_DIAS_SCRAPE días sin datos frescos."""
     hoy = date.today()
@@ -723,7 +728,9 @@ def _check_fechas_scrape(fechas_por_tienda: dict) -> list[str]:
     for tienda, fecha_str in sorted(fechas_por_tienda.items()):
         try:
             dias = (hoy - date.fromisoformat(fecha_str)).days
-            if dias > UMBRAL_DIAS_SCRAPE:
+            if dias > UMBRAL_DIAS_SCRAPE and tienda in TIENDAS_SOLO_AVISO:
+                print(f"  ⚠️  AVISO [CHECK FECHAS] {tienda}: datos de hace {dias} días ({fecha_str}).")
+            elif dias > UMBRAL_DIAS_SCRAPE:
                 errores.append(
                     f"[CHECK FECHAS] {tienda}: datos de hace {dias} días ({fecha_str}). "
                     f"Umbral: {UMBRAL_DIAS_SCRAPE} días. "
@@ -780,7 +787,7 @@ def _check_rating_cobertura(productos_web: list[dict], stats_ant: dict) -> list[
 # ── Check scrape stats: fallback Prozis consecutivo ──────────────────────────
 
 def _check_scrape_stats() -> list[str]:
-    """Error si alguna categoría Prozis lleva >=3 builds consecutivos usando datos viejos."""
+    """Error (o aviso, si Prozis está en TIENDAS_SOLO_AVISO) si alguna categoría Prozis lleva >=3 builds con datos viejos."""
     if not os.path.exists(SCRAPE_STATS_FILE):
         return []
     try:
@@ -795,10 +802,14 @@ def _check_scrape_stats() -> list[str]:
         return []
 
     detalle = ", ".join(f"{cat}: {n} builds" for cat, n in sorted(criticos.items()))
-    return [
+    mensaje = (
         f"[CHECK SCRAPE] Prozis lleva >=3 builds consecutivos con fallback en: {detalle}\n"
         f"  Los datos de esas categorías son de builds anteriores. Revisar el scraper de Prozis."
-    ]
+    )
+    if "Prozis" in TIENDAS_SOLO_AVISO:
+        print(f"  ⚠️  AVISO {mensaje}")
+        return []
+    return [mensaje]
 
 
 # ── Check desaparición de productos ──────────────────────────────────────────
