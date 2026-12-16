@@ -56,6 +56,12 @@ DOCS_DIR     = "docs"
 TEMPLATES_DIR = "templates"
 ENABLE_ALERTAS = False
 
+# Páginas de producto con noindex y fuera del sitemap (dic 2026): Google rastreó
+# las ~80 de noviembre y no indexó ninguna, y el 15 nov hundió todo el sitio.
+# Se quitan del índice para que no pesen en la valoración del sitio. Para
+# volver a indexarlas, poner a False.
+PRODUCTO_NOINDEX = True
+
 # Página /ofertas/ y canal de avisos de mínimos reales (ver minimos.py y avisos_telegram.py).
 # TELEGRAM_CANAL_URL vacío = la web no enlaza a ningún canal. Formato: "https://t.me/nombre_del_canal".
 OFERTAS_SLUG = "ofertas"
@@ -3691,6 +3697,7 @@ def generar_paginas_producto(env, productos_web: list[dict], last_updated: str,
             "posicion":          posicion,
             "comparaciones_prod": comps_enriquecidas,
             "agotado":           p.get("agotado", False),
+            "noindex":           PRODUCTO_NOINDEX,
         }
 
         html_out = template.render(**ctx)
@@ -5442,7 +5449,7 @@ if __name__ == "__main__":
 
     # 6. Sitemap, robots, .nojekyll
     print("\n📋 Generando ficheros auxiliares...")
-    generar_sitemap(last_updated, compare_slugs=compare_slugs, tiendas_cfg=tiendas_cfg, product_slugs=slugs_producto)
+    generar_sitemap(last_updated, compare_slugs=compare_slugs, tiendas_cfg=tiendas_cfg, product_slugs=None if PRODUCTO_NOINDEX else slugs_producto)
     generar_robots()
     generar_nojekyll()
 

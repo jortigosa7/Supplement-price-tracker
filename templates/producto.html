@@ -4,6 +4,7 @@
 {% block meta_desc %}{{ seo_desc }}{% endblock %}
 {% block meta_keywords %}{{ nombre }}, precio {{ nombre }}, {{ tienda }}, €/kg, StackFit{% endblock %}
 {% block canonical_path %}{{ prod_url }}{% endblock %}
+{% block robots %}{% if noindex %}noindex, follow{% else %}index, follow{% endif %}{% endblock %}
 {% block og_title %}{{ seo_title }}{% endblock %}
 {% block og_desc %}{{ seo_desc }}{% endblock %}
 {% block og_path %}{{ prod_url }}{% endblock %}

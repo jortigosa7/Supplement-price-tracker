@@ -11,7 +11,7 @@
   <title>{% block title %}Comparador de Suplementos Fitness España{% endblock %}</title>
   <meta name="description" content="{% block meta_desc %}Compara precios de suplementos fitness en las principales tiendas de España. Proteína whey, creatina, BCAA y pre-entreno al mejor precio.{% endblock %}">
   <meta name="keywords" content="{% block meta_keywords %}suplementos fitness España, comparador precios suplementos, mejor precio proteína whey España{% endblock %}">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="{% block robots %}index, follow{% endblock %}">
   <link rel="canonical" href="{{ site_url }}{% block canonical_path %}/{% endblock %}">
 
   <!-- Favicons -->
