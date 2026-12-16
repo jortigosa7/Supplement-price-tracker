@@ -35,21 +35,23 @@
           "item": "{{ site_url }}{{ prod_url }}"
         }
       ]
-    }{% if not agotado and producto.precio_min %},
+    }{% set _precios = (producto.precios or []) | selectattr('precio_eur') | list %}{% if not agotado and _precios %},
     {
       "@type": "Product",
-      "name": "{{ nombre | replace('"', '&quot;') }}",
+      "name": {{ nombre | tojson }},
+      "description": {{ seo_desc | tojson }},
       "brand": {
         "@type": "Brand",
-        "name": "{{ producto.marca }}"
+        "name": {{ producto.marca | tojson }}
       }{% if img_src_abs %},
-      "image": "{{ img_src_abs }}"{% endif %},
+      "image": {{ img_src_abs | tojson }}{% endif %},
       "offers": {
-        "@type": "Offer",
-        "price": "{{ producto.precio_min }}",
+        "@type": "AggregateOffer",
         "priceCurrency": "EUR",
-        "availability": "https://schema.org/InStock"{% if url_afiliado %},
-        "url": "{{ url_afiliado }}"{% endif %}
+        "lowPrice": {{ '%.2f' | format((_precios | sort(attribute='precio_eur') | first).precio_eur) }},
+        "highPrice": {{ '%.2f' | format((_precios | sort(attribute='precio_eur') | last).precio_eur) }},
+        "offerCount": {{ _precios | length }},
+        "availability": "https://schema.org/InStock"
       }
     }{% endif %}
   ]
