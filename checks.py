@@ -1168,6 +1168,13 @@ def run_all_checks(
 
     sitemap  = Path(docs_dir) / "sitemap.xml"
     n_sitemap = sitemap.read_text(encoding="utf-8").count("<url>") if sitemap.exists() else 0
+    # Las páginas con noindex intencionado (páginas de producto) salen del sitemap
+    # a propósito: se suman para que el CHECK 4 siga detectando páginas que
+    # desaparecen de verdad.
+    n_sitemap += sum(
+        1 for f in Path(docs_dir).glob("*/*/index.html")
+        if 'content="noindex, follow"' in f.read_text(encoding="utf-8", errors="ignore")[:3000]
+    )
 
     _rating_errores, _rating_cobertura = _check_rating_cobertura(productos_web, stats_ant)
 
