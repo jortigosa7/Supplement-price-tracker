@@ -245,9 +245,16 @@ def _check_metricas(stats_act: dict, stats_ant: dict) -> list[str]:
 
     errores = []
 
-    # Sitemap: no debe bajar nunca
-    ant_sitemap = stats_ant.get("n_sitemap")
-    act_sitemap = stats_act.get("n_sitemap")
+    # Páginas de producto: entran y salen según sus requisitos (valoraciones,
+    # historial); si una deja de cumplirlos se redirige a su categoría. Solo aviso.
+    ant_prod = stats_ant.get("n_paginas_producto")
+    act_prod = stats_act.get("n_paginas_producto")
+    if ant_prod is not None and act_prod is not None and act_prod < ant_prod:
+        print(f"  ⚠️  AVISO [CHECK 4] páginas de producto: {act_prod} ahora vs {ant_prod} antes (−{ant_prod - act_prod}).")
+
+    # Sitemap (sin páginas de producto): no debe bajar nunca
+    ant_sitemap = stats_ant.get("n_sitemap_indexable")
+    act_sitemap = stats_act.get("n_sitemap_indexable")
     if ant_sitemap is not None and act_sitemap is not None and act_sitemap < ant_sitemap:
         errores.append(
             f"[CHECK 4] páginas en sitemap bajó: {act_sitemap} ahora vs {ant_sitemap} antes (−{ant_sitemap - act_sitemap}).\n"
@@ -1179,10 +1186,8 @@ def run_all_checks(
 
     sitemap  = Path(docs_dir) / "sitemap.xml"
     n_sitemap = sitemap.read_text(encoding="utf-8").count("<url>") if sitemap.exists() else 0
-    # Las páginas con noindex intencionado (páginas de producto) salen del sitemap
-    # a propósito: se suman para que el CHECK 4 siga detectando páginas que
-    # desaparecen de verdad.
-    n_sitemap += sum(
+    # Páginas de producto (llevan noindex y no van en el sitemap): se cuentan aparte.
+    n_paginas_producto = sum(
         1 for f in Path(docs_dir).glob("*/*/index.html")
         if 'content="noindex, follow"' in f.read_text(encoding="utf-8", errors="ignore")[:3000]
     )
@@ -1195,7 +1200,8 @@ def run_all_checks(
         "por_tienda":                  por_tienda,
         "n_comparaciones":             n_comparaciones,
         "grupos_multitienda":          grupos_multitienda,
-        "n_sitemap":                   n_sitemap,
+        "n_sitemap_indexable":         n_sitemap,
+        "n_paginas_producto":          n_paginas_producto,
         "ids":                         sorted(ids_act),
         "slugs":                       sorted(slugs_act),
         "rating_cobertura_por_tienda": _rating_cobertura,
