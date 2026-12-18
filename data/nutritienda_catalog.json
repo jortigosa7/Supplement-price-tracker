@@ -1662,5 +1662,13 @@
   "https://www.nutritienda.com/es/nutrisport/recovery-bcaa-5000mg-lima-limon-sin-cafeina-330-ml": {
     "categoria": "BCAA",
     "first_seen": "2026-12-16"
+  },
+  "https://www.nutritienda.com/es/gold-nutrition/total-hydro-whey-900g": {
+    "categoria": "Proteinas Whey",
+    "first_seen": "2026-12-18"
+  },
+  "https://www.nutritienda.com/es/nutrisport/creatina-monohidrato-mesh-150-tabs": {
+    "categoria": "Creatina",
+    "first_seen": "2026-12-18"
   }
 }
