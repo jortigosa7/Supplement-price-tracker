@@ -1,16 +1,17 @@
 {
   "fecha": "2026-12-18",
-  "total_productos": 521,
+  "total_productos": 522,
   "por_tienda": {
     "HSN": 81,
     "MyProtein": 52,
     "Nutritienda": 298,
-    "Prozis": 86,
+    "Prozis": 87,
     "Hivital": 5
   },
   "n_comparaciones": 64,
   "grupos_multitienda": 1,
-  "n_sitemap": 171,
+  "n_sitemap_indexable": 83,
+  "n_paginas_producto": 88,
   "ids": [
     "100-black-bol-bcaa-powder-450g-best-body-nutrition",
     "100-creatina-creapure-250g-best-protein",
@@ -23,7 +24,6 @@
     "100-real-whey-protein-1814g-desconocida",
     "100-real-whey-protein-400g-desconocida",
     "100-real-whey-protein-907g-desconocida",
-    "100-real-whey-protein-907g-opportunity-desconocida",
     "100-whey-hydro-isolate-clear-700g-desconocida",
     "100-whey-isolate-700g-quamtrax",
     "100-whey-prime-creatine-400g-desconocida",
@@ -439,6 +439,7 @@
     "premium-creatine-100-creapure-375g-weider",
     "premium-l-glutamina-astragin-400g-weider",
     "protein-hydrolyzed-zero-delicatesse-1000g-beverly-nutrition",
+    "protein-rice-porridge-720g-desconocida",
     "proteina-aislada-de-suero-de-leche-isolate-1kg-hivital",
     "proteina-concentrada-de-suero-de-leche-whey-1kg-hivital",
     "proteina-de-arroz-integral-concentrada-2kg-desconocida",
@@ -521,6 +522,7 @@
     "whey-protein-100-sabor-neutro-1kg-vitobest",
     "whey-protein-freakin-good-400g-desconocida",
     "whey-protein-fusion-700g-desconocida",
+    "whey-protein-fusion-900g-desconocida",
     "whey-protein-isolate-quamtrax-perfecta-solubilidad-2000g-quamtrax",
     "whey-protein-sabor-neutro-500g-quamtrax",
     "wild-pump-400g-life-pro-nutrition",
@@ -544,7 +546,6 @@
     "100-pure-whey-2270g-biotechusa",
     "100-real-whey-protein-1814g-prozis",
     "100-real-whey-protein-400g-prozis",
-    "100-real-whey-protein-907g-opportunity-prozis",
     "100-real-whey-protein-907g-prozis",
     "100-whey-hydro-isolate-clear-700g-prozis",
     "100-whey-isolate-700g-quamtrax",
@@ -962,6 +963,7 @@
     "premium-creatine-100-creapure-375g-weider",
     "premium-l-glutamina-astragin-400g-weider",
     "protein-hydrolyzed-zero-delicatesse-1000g-beverly-nutrition",
+    "protein-rice-porridge-720g-prozis",
     "proteina-aislada-de-suero-de-leche-isolate-1kg-hivital",
     "proteina-concentrada-de-suero-de-leche-whey-1kg-hivital",
     "proteina-de-arroz-integral-concentrada-2kg-hsn",
@@ -1044,6 +1046,7 @@
     "whey-protein-100-sabor-neutro-1kg-vitobest",
     "whey-protein-freakin-good-400g-prozis",
     "whey-protein-fusion-700g-prozis",
+    "whey-protein-fusion-900g-prozis",
     "whey-protein-isolate-quamtrax-perfecta-solubilidad-2000g",
     "whey-protein-sabor-neutro-500g-quamtrax",
     "wild-pump-400g-life-pro-nutrition",
@@ -1060,7 +1063,7 @@
     "HSN": 0.9876543209876543,
     "MyProtein": 0.8076923076923077,
     "Nutritienda": 0.5084175084175084,
-    "Prozis": 0.9883720930232558,
+    "Prozis": 0.9770114942528736,
     "Hivital": 0.0
   }
 }

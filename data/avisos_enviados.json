@@ -95,6 +95,12 @@
       "tienda": "MyProtein",
       "precio": 49.99,
       "fecha": "2026-12-07"
+    },
+    {
+      "id": "evocreatine-500g-desconocida",
+      "tienda": "HSN",
+      "precio": 9.99,
+      "fecha": "2026-12-18"
     }
   ]
 }

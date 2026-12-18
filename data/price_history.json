@@ -235540,5 +235540,263 @@
     "fecha": "2026-12-18",
     "precio": 66.0,
     "tienda": "Nutritienda"
+  },
+  {
+    "producto_id": "protein-rice-porridge-720g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 21.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "sustituto-de-comida-800g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 24.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "whey-fibre-700g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 22.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "peanut-whey-protein-907g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 34.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "whey-protein-fusion-900g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 34.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "peanut-whey-protein-450g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 17.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "real-whey-hydro-collagen-907g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 44.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "whey-protein-fusion-700g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 34.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "supreme-whey-protein-907g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 45.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "100-whey-prime-creatine-907g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 47.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "100-real-whey-protein-907g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 49.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "100-real-whey-protein-1814g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 99.98,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "natural-real-whey-protein-907g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 50.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "natural-real-whey-protein-1814g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 101.98,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "zero-diet-whey-1500g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 84.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "whey-hydro-isolate-black-series-700g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 39.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "whey-protein-freakin-good-400g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 22.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "real-whey-hydro-collagen-400g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 22.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "whey-hydro-isolate-pro-black-series-700g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 42.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "100-real-whey-protein-400g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 24.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "supreme-whey-protein-400g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 24.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "whey-hydro-isolate-clear-black-series-700g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 44.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "zero-diet-whey-750g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 49.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "100-whey-prime-creatine-400g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 26.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "capuchino-proteico-400g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 27.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "capuchino-proteico-con-cafeina-extra-400g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 27.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "latte-de-caramelo-proteico-400g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 27.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "latte-de-caramelo-proteico-con-cafeina-extra-400g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 27.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "mocachino-proteico-400g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 27.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "latte-de-avellana-proteico-400g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 27.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "latte-de-avellana-proteico-con-cafeina-extra-400g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 27.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "mocachino-proteico-con-cafeina-extra-400g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 27.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "latte-proteico-400g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 27.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "natural-real-whey-isolate-907g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 70.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "natural-real-whey-isolate-1814g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 141.98,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "100-whey-hydro-isolate-clear-700g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 54.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "3-x-sachet-whey-protein-fusion-30g-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 4.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "sachet-yogo-whey-high-protein-shake-30g-x-3-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 4.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "sachet-supreme-whey-protein-30g-x-3-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 4.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "sachet-real-whey-hydro-collagen-25g-x-3-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 4.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "sachet-yogo-whey-creatine-high-protein-shake-30g-x-3-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 5.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "sachet-100-real-whey-protein-silkwhey-30g-x-3-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 6.99,
+    "tienda": "Prozis"
+  },
+  {
+    "producto_id": "sachet-100-real-whey-protein-30g-x-3-desconocida",
+    "fecha": "2026-12-18",
+    "precio": 6.99,
+    "tienda": "Prozis"
   }
 ]
