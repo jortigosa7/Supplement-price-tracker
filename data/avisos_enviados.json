@@ -101,6 +101,18 @@
       "tienda": "HSN",
       "precio": 9.99,
       "fecha": "2026-12-18"
+    },
+    {
+      "id": "proteina-de-arroz-integral-concentrada-2kg-desconocida",
+      "tienda": "HSN",
+      "precio": 18.49,
+      "fecha": "2026-12-21"
+    },
+    {
+      "id": "evobasic-whey-2kg-desconocida",
+      "tienda": "HSN",
+      "precio": 35.09,
+      "fecha": "2026-12-21"
     }
   ]
 }
