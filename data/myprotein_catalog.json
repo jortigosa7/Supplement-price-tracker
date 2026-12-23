@@ -584,21 +584,6 @@
     "categoria": "Creatina",
     "first_seen": "2026-11-20"
   },
-  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-impact-diet-whey-banana-2.5kg/12932119/": {
-    "nombre": "Myprotein Impact Diet Whey, Banana, 2.5kg",
-    "categoria": "Proteinas Whey",
-    "first_seen": "2026-12-04"
-  },
-  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-impact-diet-whey-cookies-cream-2.5kg/11314033/": {
-    "nombre": "Myprotein Impact Diet Whey, Cookies & Cream, 2.5kg",
-    "categoria": "Proteinas Whey",
-    "first_seen": "2026-12-04"
-  },
-  "https://www.myprotein.es/p/nutricion-deportiva/myprotein-impact-diet-whey-chocolate-mint-420g/15790123/": {
-    "nombre": "Myprotein Impact Diet Whey, Chocolate Mint, 420g",
-    "categoria": "Proteinas Whey",
-    "first_seen": "2026-12-04"
-  },
   "https://www.myprotein.es/p/nutricion-deportiva/myprotein-pro-the-whey-strawberry-v2-30-servings/12968619/": {
     "nombre": "Myprotein PRO THE Whey, Strawberry V2, 30 servings",
     "categoria": "Proteinas Whey",
@@ -668,5 +653,10 @@
     "nombre": "Impact EAA",
     "categoria": "Pre-Entreno",
     "first_seen": "2026-12-09"
+  },
+  "https://www.myprotein.es/p/nutricion-deportiva/the-gainer-bundle/13437013/": {
+    "nombre": "The Gainer Bundle",
+    "categoria": "Creatina",
+    "first_seen": "2026-12-23"
   }
 }
