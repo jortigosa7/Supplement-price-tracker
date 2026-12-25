@@ -803,10 +803,19 @@ def _check_scrape_stats() -> list[str]:
     except Exception:
         return []
 
+    errores = []
+    for tienda in stats.get("tiendas_en_fallback", []):
+        msg = (f"[CHECK SCRAPE] {tienda}: el scraper no ha dado datos válidos hoy y se publican "
+               "los del último scrape bueno. Revisar si la tienda ha cambiado su web.")
+        if tienda in TIENDAS_SOLO_AVISO:
+            print(f"  ⚠️  AVISO {msg}")
+        else:
+            errores.append(msg)
+
     fallback = stats.get("prozis_fallback_consecutivo", {})
     criticos = {cat: n for cat, n in fallback.items() if n >= 3}
     if not criticos:
-        return []
+        return errores
 
     detalle = ", ".join(f"{cat}: {n} builds" for cat, n in sorted(criticos.items()))
     mensaje = (
@@ -815,8 +824,8 @@ def _check_scrape_stats() -> list[str]:
     )
     if "Prozis" in TIENDAS_SOLO_AVISO:
         print(f"  ⚠️  AVISO {mensaje}")
-        return []
-    return [mensaje]
+        return errores
+    return errores + [mensaje]
 
 
 # ── Check desaparición de productos ──────────────────────────────────────────

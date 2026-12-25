@@ -38,13 +38,13 @@
   <section style="padding:48px 0 36px;">
     <div style="display:inline-flex;align-items:center;gap:8px;background:var(--accent-bg);border:1px solid var(--accent-border);border-radius:var(--radius-pill);padding:5px 16px;margin-bottom:24px;font-size:0.76rem;color:#aaa;">
       <span style="width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s ease infinite;flex-shrink:0;"></span>
-      Precios actualizados el {{ fecha_datos }}
+      Precios actualizados el {{ fecha_datos }}{% if tiendas_desfasadas %}{% for t in tiendas_desfasadas %} · {{ t.tienda }}: precios del {{ t.fecha }}{% endfor %}{% endif %}
     </div>
     <h1 style="font-size:clamp(2rem,5vw,3.2rem);font-weight:900;text-transform:uppercase;letter-spacing:-1px;line-height:1.02;color:#fff;margin-bottom:16px;">
       EL MEJOR PRECIO<br>EN <em style="color:var(--accent);font-style:normal;">SUPLEMENTOS</em><br>FITNESS EN ESPAÑA
     </h1>
     <p style="font-size:0.95rem;color:#888;max-width:520px;line-height:1.7;margin-bottom:28px;">
-      Comparamos HSN, Nutritienda, Prozis y MyProtein — ordenados por €/kg para que nunca pagues de más.
+      Comparamos HSN, MyProtein, Nutritienda, Prozis e Hivital — ordenados por €/kg para que nunca pagues de más.
     </p>
     <div style="display:flex;gap:28px;flex-wrap:wrap;margin-bottom:28px;">
       <div><div style="font-size:1.5rem;font-weight:900;color:var(--accent);line-height:1;">{{ total_productos }}</div><div style="font-size:0.62rem;color:#555;text-transform:uppercase;letter-spacing:0.1em;margin-top:3px;">Productos</div></div>
@@ -235,7 +235,7 @@
     <p class="section-label">Cómo funciona</p>
     <div class="steps-grid">
       {% for num, title, desc in [
-        ("01", "Rastreamos precios", "Nuestros scrapers revisan HSN, Nutritienda, Prozis y MyProtein varias veces por semana."),
+        ("01", "Rastreamos precios", "Nuestros scrapers revisan HSN, MyProtein, Nutritienda, Prozis e Hivital varias veces por semana."),
         ("02", "Normalizamos por kg", "Convertimos todos los precios a €/kg para comparar botes de distintos tamaños de forma justa."),
         ("03", "Tú decides", "Ves todos los precios ordenados de más barato a más caro. Sin registro, sin spam.")
       ] %}

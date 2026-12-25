@@ -34,6 +34,8 @@ from .detail_cache import get_cached, save_cache
 TIENDA   = "HSN"
 BASE_URL = "https://www.hsnstore.com"
 DELAY    = 2  # segundos entre peticiones
+MAX_DIAS_CONSERVADO = 7  # igual que UMBRAL_DIAS_SCRAPE de checks.py
+MIN_PRECIOS_CONFIRMADOS = 0.5  # por debajo se descarta el scrape entero
 
 CATALOG_FILE = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "hsn_catalog.json")
 
@@ -148,6 +150,139 @@ def _excluido(nombre: str) -> bool:
 
 
 # ── helpers ──────────────────────────────────────────────────────────────────
+
+def _extraer_config_variantes(html: str) -> dict | None:
+    """
+    JSON de variantes de la ficha: initConfigurableOptions('ID', {...}).
+    Desde el 23 dic 2026 HSN no pinta el <select> de formatos, y este JSON es el
+    único sitio con peso, precio y stock de cada variante. None si no está.
+    """
+    for m in re.finditer(r"initConfigurableOptions\(\s*'[^']*'\s*,\s*(?=\{)", html):
+        try:
+            config, _ = json.JSONDecoder().raw_decode(html, m.end())
+        except ValueError:
+            continue
+        if config.get("attributes") and config.get("optionPrices"):
+            return config
+    return None
+
+
+def _lista(valor) -> list:
+    """PHP serializa las listas con huecos como dict ({"1": "25571"}): normaliza a lista."""
+    return list(valor.values()) if isinstance(valor, dict) else list(valor or [])
+
+
+def _opciones_config(config: dict, codigo: str) -> list[dict]:
+    """Opciones de un atributo ('content_weight', 'content_size', 'flavour'), sin packs."""
+    for attr in _lista(config.get("attributes")):
+        if attr.get("code") == codigo:
+            return [o for o in _lista(attr.get("options")) if not o.get("isPack")]
+    return []
+
+
+def _ids_con_stock(config: dict) -> set[str] | None:
+    """IDs de variante a la venta. None si la ficha no informa del stock."""
+    if "salable" not in config:
+        return None
+    return {
+        str(pid)
+        for por_opcion in _lista(config["salable"])
+        for ids in _lista(por_opcion)
+        for pid in _lista(ids)
+    }
+
+
+def _precio_variante(config: dict, pid: str) -> float | None:
+    precio = (config["optionPrices"].get(str(pid)) or {}).get("finalPrice", {}).get("amount")
+    return round(float(precio), 2) if precio else None
+
+
+def _formato_desde_config(config: dict) -> dict:
+    """
+    Elige el formato de la ficha. Devuelve {peso_kg, precio, agotado, servings}.
+
+    Polvo: el formato de menor €/kg, aunque esté agotado, para que el ID del producto
+    (que lleva el peso) no cambie con el stock. Su precio sí es el del sabor más barato
+    con stock, si queda alguno: HSN cobra distinto por sabor (Evobasic 2 kg: 37,14 € la
+    fresa agotada, 39,99 € el chocolate disponible).
+    Cápsulas: el nombre no lleva formato, así que se elige el de menor precio por toma
+    con stock y se devuelven sus tomas.
+    """
+    stock = _ids_con_stock(config)
+    peso_opts = _opciones_config(config, "content_weight")
+    size_opts = _opciones_config(config, "content_size")
+    todos = {str(p) for o in peso_opts + size_opts for p in _lista(o.get("products"))}
+    agotado = bool(todos) and stock is not None and not (todos & stock)
+    res = {"peso_kg": None, "precio": None, "agotado": agotado, "servings": None}
+
+    def precio_opcion(opcion):
+        ids = [str(p) for p in _lista(opcion.get("products"))]
+        con_stock = [p for p in ids if stock is None or p in stock]
+        precios = [x for x in (_precio_variante(config, p) for p in (con_stock or ids)) if x]
+        return min(precios) if precios else None
+
+    if peso_opts:
+        # Las muestras (monodosis) solo cuentan si no hay otra cosa
+        formatos = []
+        for opcion in [o for o in peso_opts if not o.get("isSample")] or peso_opts:
+            m = re.search(r"(\d+(?:[.,]\d+)?)\s*(kg|g)\b", opcion.get("label", ""), re.I)
+            precio = precio_opcion(opcion)
+            if m and precio:
+                peso = float(m.group(1).replace(",", "."))
+                formatos.append((round(peso / 1000 if m.group(2).lower() == "g" else peso, 3), precio))
+        mejor = seleccionar_mejor_formato(formatos)
+        if mejor:
+            res["peso_kg"], res["precio"] = mejor
+        return res
+
+    info = config.get("additionalInfo") or {}
+    candidatos = []
+    for pid in todos:
+        extra = info.get(pid) if isinstance(info, dict) else None
+        m = re.search(r"(\d+)", (extra or {}).get("servs") or "")
+        precio = _precio_variante(config, pid)
+        if m and precio and int(m.group(1)) > 0 and (agotado or stock is None or pid in stock):
+            candidatos.append((precio / int(m.group(1)), precio, int(m.group(1))))
+    if candidatos:
+        _, res["precio"], res["servings"] = min(candidatos)
+    return res
+
+
+def _sabores_desde_config(config: dict) -> list[str]:
+    return [o["label"].strip().lower() for o in _opciones_config(config, "flavour") if o.get("label")]
+
+
+def conservar_dato_anterior(productos: list[dict], anteriores: list[dict]) -> int:
+    """
+    Sustituye por su último dato bueno los productos cuya ficha no se pudo leer.
+
+    Sin ficha solo queda el precio del listado, que es el "Desde" del bote más pequeño;
+    con el nombre anterior (que lleva el peso grande) sale un €/kg imposible. El dato
+    anterior conserva su fecha_scraping real. Pasados MAX_DIAS_CONSERVADO días, el producto
+    se quita: sigue en el catálogo y vuelve en cuanto la ficha se pueda leer.
+    Modifica la lista y devuelve cuántos ha sustituido.
+    """
+    from limpieza import extraer_peso_kg
+
+    previos = {p["url"]: p for p in anteriores
+               if p.get("tienda") == TIENDA and p.get("url") and p.get("precio_eur")
+               and extraer_peso_kg(p.get("nombre", ""))}
+    limite = (datetime.date.today() - datetime.timedelta(days=MAX_DIAS_CONSERVADO)).isoformat()
+    resultado = []
+    n = 0
+    for prod in productos:
+        ficha_leida = not prod.pop("_ficha_sin_leer", False)
+        previo = previos.get(prod.get("url"))
+        if ficha_leida or not previo:
+            resultado.append(prod)
+        elif (previo.get("fecha_scraping") or "") >= limite:
+            resultado.append({**previo, "precio": str(previo["precio_eur"])})
+            n += 1
+        else:
+            print(f"  ⚠️  HSN: {previo['nombre']} lleva más de {MAX_DIAS_CONSERVADO} días sin poder leerse, se quita")
+    productos[:] = resultado
+    return n
+
 
 def _extraer_todas_opciones_select(soup: BeautifulSoup) -> list[tuple[float, str]]:
     """
@@ -340,7 +475,8 @@ def _scrape_detalle(url: str, nombre: str) -> dict:
             enrichment["protein_per_serving_g"] = float(m2.group(1).replace(",", "."))
 
     # ── Flavors desde select anónimo ────────────────────────────────────────
-    sabores = _extraer_sabores_desde_select(soup, nombre)
+    config = _extraer_config_variantes(html)
+    sabores = _sabores_desde_config(config) if config else _extraer_sabores_desde_select(soup, nombre)
     if sabores:
         enrichment["flavors_available"] = sabores
 
@@ -403,10 +539,11 @@ def _es_agotado(html: str, opciones: list[tuple[float, str]]) -> bool:
     return no_vendibles == total_no_pack
 
 
-def _obtener_precio_peso_fresco(url: str) -> tuple[float | None, float | None, bool]:
+def _obtener_precio_peso_fresco(url: str) -> tuple[float | None, float | None, bool, int | None]:
     """
     Hace SIEMPRE una petición fresca a la ficha de detalle de HSN.
-    Devuelve (peso_kg, precio_eur, agotado).
+    Devuelve (peso_kg, precio_eur, agotado, tomas). tomas solo viene en cápsulas.
+    Lee el JSON de variantes; el <select> queda como reserva por si HSN lo recupera.
 
     agotado=True cuando TODAS las opciones no-pack tienen isSalable:false.
 
@@ -418,15 +555,20 @@ def _obtener_precio_peso_fresco(url: str) -> tuple[float | None, float | None, b
     """
     r = hacer_peticion(url)
     if not r or r.status_code != 200:
-        return None, None, False
+        return None, None, False, None
     html = r.text
     save_cache("hsn", url, html)
+
+    config = _extraer_config_variantes(html)
+    if config:
+        f = _formato_desde_config(config)
+        return f["peso_kg"], f["precio"], f["agotado"], f["servings"]
 
     soup = BeautifulSoup(html, "html.parser")
     opciones = _extraer_todas_opciones_select(soup)
     agotado = _es_agotado(html, opciones)
     if not opciones:
-        return None, None, agotado
+        return None, None, agotado, None
 
     # Buscar precio para cada opción y quedarse con la de mejor €/kg
     formatos_con_precio = []
@@ -437,10 +579,10 @@ def _obtener_precio_peso_fresco(url: str) -> tuple[float | None, float | None, b
 
     if not formatos_con_precio:
         # Sin precio confirmado para ningún formato: fallback al primer formato
-        return opciones[0][0], None, agotado
+        return opciones[0][0], None, agotado, None
 
     peso, precio = seleccionar_mejor_formato(formatos_con_precio)
-    return peso, precio, agotado
+    return peso, precio, agotado, None
 
 
 def _talla_str(peso_kg: float) -> str:
@@ -610,7 +752,7 @@ def scrape(debug: bool = False) -> list[dict]:
     stats = {"ok": 0, "sin_precio_opcion": 0, "errors": 0, "agotados": 0}
 
     for i, d in enumerate(productos_raw):
-        peso_kg, precio_confirmado, agotado_hsn = _obtener_precio_peso_fresco(d["url"])
+        peso_kg, precio_confirmado, agotado_hsn, tomas = _obtener_precio_peso_fresco(d["url"])
         if peso_kg is None and precio_confirmado is None and not agotado_hsn:
             stats["errors"] += 1
         elif precio_confirmado is None:
@@ -622,6 +764,8 @@ def scrape(debug: bool = False) -> list[dict]:
 
         # Enriquecimiento desde la caché recién actualizada (sin petición extra)
         enrichment = _scrape_detalle(d["url"], d["nombre"])
+        if tomas:
+            enrichment["servings_per_container"] = tomas
 
         # Nombre: reflejar siempre el formato del que sale el precio.
         # Excepción: producto del catálogo + agotado → el nombre (con peso) viene
@@ -675,6 +819,9 @@ def scrape(debug: bool = False) -> list[dict]:
         if agotado_hsn:
             prod["agotado"] = True
 
+        if precio_confirmado is None and not agotado_hsn:
+            prod["_ficha_sin_leer"] = True
+
         productos.append(prod)
 
         if (i + 1) % 10 == 0:
@@ -687,4 +834,12 @@ def scrape(debug: bool = False) -> list[dict]:
           f"{stats['agotados']} agotados, "
           f"{stats['sin_precio_opcion']} sin precio de opción (€/kg=None), "
           f"{stats['errors']} errores")
+
+    # Lo normal es confirmar el precio de más del 80 %. Por debajo de la mitad, HSN ha
+    # cambiado la ficha: mejor los precios del último scrape bueno (fallback de tienda en
+    # scraper.py, con error en CHECK SCRAPE) que publicar los "Desde" del listado.
+    if stats["ok"] < len(productos) * MIN_PRECIOS_CONFIRMADOS:
+        print(f"  ❌ HSN: solo {stats['ok']} de {len(productos)} precios confirmados. "
+              "Se descarta el scrape de hoy.")
+        return []
     return productos

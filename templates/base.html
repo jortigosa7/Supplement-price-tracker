@@ -1151,7 +1151,7 @@
         <a href="{{ site_url }}/privacidad/">Privacidad</a>
       </div>
     </div>
-    <div class="footer-bottom">Última actualización: {{ last_updated }}</div>
+    <div class="footer-bottom">Última actualización: {{ last_updated }}{% if tiendas_desfasadas %}{% for t in tiendas_desfasadas %} · {{ t.tienda }}: precios del {{ t.fecha }}{% endfor %}{% endif %}</div>
   </footer>
 
 </body>
