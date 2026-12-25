@@ -32,6 +32,7 @@ import pandas as pd
 
 from limpieza import limpiar_dataset
 from scrapers import nutritienda, hsn, prozis, myprotein, hivital
+from scrapers.base import scrape_descartado
 
 OUTPUT_DIR = "datasets"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
@@ -74,6 +75,48 @@ def guardar_dataset(df: pd.DataFrame) -> tuple[str, str]:
     return csv_path, json_path
 
 
+def cargar_datos_anteriores(ficheros: list[str]) -> list[dict]:
+    """
+    Productos del último dataset, para los fallbacks. Si una tienda tiene ahí un scrape
+    descartado, sus productos salen del dataset anterior más reciente que sea bueno.
+    """
+    if not ficheros:
+        return []
+    with open(ficheros[0], encoding="utf-8") as f:
+        datos = json.load(f)
+
+    def descartado(p):
+        return scrape_descartado(p.get("tienda"), p.get("fecha_scraping"))
+
+    pendientes = {p["tienda"] for p in datos if descartado(p)}
+    datos = [p for p in datos if p.get("tienda") not in pendientes]
+    for fichero in ficheros[1:]:
+        if not pendientes:
+            break
+        with open(fichero, encoding="utf-8") as f:
+            previos = json.load(f)
+        for tienda in sorted(pendientes):
+            de_tienda = [p for p in previos if p.get("tienda") == tienda]
+            if de_tienda and not any(descartado(p) for p in de_tienda):
+                datos.extend(de_tienda)
+                pendientes.discard(tienda)
+    return datos
+
+
+def guardar_tiendas_en_fallback(tiendas: list[str]) -> None:
+    """Apunta en scrape_stats.json las tiendas que hoy van con datos viejos (CHECK SCRAPE)."""
+    path = os.path.join("data", "scrape_stats.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            stats = json.load(f)
+    except Exception:
+        stats = {}
+    stats["tiendas_en_fallback"] = sorted(tiendas)
+    os.makedirs("data", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(stats, f, ensure_ascii=False, indent=2)
+
+
 def mostrar_resumen(df: pd.DataFrame):
     print(f"\n{'='*50}")
     print("  RESUMEN")
@@ -104,8 +147,7 @@ if __name__ == "__main__":
     prev_data: list[dict] = []
     if prev_files:
         try:
-            with open(prev_files[0], encoding="utf-8") as _f:
-                prev_data = json.load(_f)
+            prev_data = cargar_datos_anteriores(prev_files)
         except Exception as _e:
             print(f"  Aviso: no se pudo leer dataset anterior para fallback: {_e}")
 
@@ -123,32 +165,10 @@ if __name__ == "__main__":
     try:
         productos_hsn = hsn.scrape(debug=debug_hsn)
 
-        # Ancla de nombre por URL: si un producto salió sin peso en el nombre,
-        # recuperar el nombre anterior (con peso) del último dataset para
-        # mantener el ID estable ante fallos puntuales del scraper.
-        if productos_hsn:
-            from limpieza import extraer_peso_kg as _epk
-            prev_jsons = sorted(glob.glob(os.path.join(OUTPUT_DIR, "suplementos_*.json")), reverse=True)
-            url_to_prev_nombre: dict[str, str] = {}
-            if prev_jsons:
-                try:
-                    with open(prev_jsons[0], encoding="utf-8") as _f:
-                        prev_raw = json.load(_f)
-                    for _p in prev_raw:
-                        if _p.get("tienda") == "HSN" and _epk(_p.get("nombre", "")):
-                            url_to_prev_nombre[_p.get("url", "")] = _p.get("nombre", "")
-                except Exception:
-                    pass
-            restaurados = 0
-            for prod in productos_hsn:
-                if not _epk(prod.get("nombre", "")):
-                    prev_nombre = url_to_prev_nombre.get(prod.get("url", ""))
-                    if prev_nombre and _epk(prev_nombre):
-                        prod["nombre"] = prev_nombre
-                        prod.pop("_precio_sin_confirmar", None)  # peso ya estaba antes, no marcar
-                        restaurados += 1
-            if restaurados:
-                print(f"  ⚠️  HSN: {restaurados} nombre(s) restaurado(s) desde dataset anterior (peso faltante)")
+        # Fichas que no se pudieron leer: último dato bueno, nunca el "Desde" del listado
+        conservados = hsn.conservar_dato_anterior(productos_hsn, prev_data)
+        if conservados:
+            print(f"  ⚠️  HSN: {conservados} producto(s) con la ficha sin leer: se conserva el dato anterior")
 
         todos.extend(productos_hsn)
         if productos_hsn:
@@ -244,6 +264,7 @@ if __name__ == "__main__":
         sys.exit(1)
 
     # ── Fallback por tienda: si un scraper devolvió 0, reutilizar datos anteriores ──
+    tiendas_bloqueadas: set[str] = set()
     if prev_data:
         tiendas_nuevas = {p.get("tienda", "") for p in todos if p.get("tienda")}
         tiendas_prev   = {p.get("tienda", "") for p in prev_data if p.get("tienda")}
@@ -261,6 +282,8 @@ if __name__ == "__main__":
                 f"\n  ⚠️  {tienda}: 0 productos nuevos — "
                 f"usando {len(fallback)} productos del dataset anterior como fallback"
             )
+
+    guardar_tiendas_en_fallback(list(tiendas_bloqueadas))
 
     # ── Safeguard: verificar que no perdemos >20% vs el scrape anterior ──────
     if prev_data:

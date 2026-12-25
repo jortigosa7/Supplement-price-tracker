@@ -34,8 +34,8 @@ from itertools import combinations
 from jinja2 import Environment, FileSystemLoader
 from markupsafe import Markup
 from build_additions import compute_spark_data
-from scrapers.base import url_canonica
-from checks import run_all_checks
+from scrapers.base import scrape_descartado, url_canonica
+from checks import TIENDAS_SOLO_AVISO, run_all_checks
 import black_friday as bf_mod
 import minimos as minimos_mod
 from precios_verificados import es_precio_verificado, producto_verificado
@@ -1213,6 +1213,13 @@ def guardar_price_history(productos_web: list[dict]):
     else:
         historial = []
 
+    # Quitar scrapes con precios erróneos (scrapers/base.py::SCRAPES_DESCARTADOS): dejarían
+    # mínimos falsos durante 90 días en /ofertas/, Telegram y los sparklines
+    _n_antes = len(historial)
+    historial = [e for e in historial if not scrape_descartado(e["tienda"], e["fecha"])]
+    if len(historial) < _n_antes:
+        print(f"Historial: {_n_antes - len(historial)} entradas de scrapes descartados eliminadas")
+
     # Índice de entradas ya existentes para evitar duplicados
     existentes = {
         (e["producto_id"], e["fecha"], e["tienda"])
@@ -1252,6 +1259,9 @@ def guardar_price_history(productos_web: list[dict]):
 
             if precio_info.get("agotado"):
                 continue  # precio de agotado = último conocido, no publicar en historial
+
+            if scrape_descartado(precio_info["tienda"], precio_info["fecha"]):
+                continue
 
             nuevo_precio = precio_info["precio_eur"]
             k = (producto_id, precio_info["tienda"])
@@ -1389,6 +1399,35 @@ def _es_temporada_black_friday(fecha_iso: str) -> bool:
     return (f.month == 11 and f.day >= 14) or (f.month == 12 and f.day == 1)
 
 
+def fecha_web_y_desfasadas(productos_flat: list[dict], hoy: str) -> tuple[str, list[dict]]:
+    """
+    Fecha de precios que enseña la web y tiendas que van con datos más viejos.
+
+    La fecha es la de la tienda peor actualizada, sin contar TIENDAS_SOLO_AVISO: con Prozis
+    caído, toda la web (y el lastmod del sitemap) decía "10 de diciembre" aunque el resto
+    fuera del día. Las tiendas que quedan por detrás se avisan aparte, con su fecha.
+    """
+    ultimo: dict[str, str] = {}
+    mas_viejo: dict[str, str] = {}
+    for p in productos_flat:
+        tienda, fecha = p.get("tienda"), p.get("fecha_scraping")
+        if tienda and fecha:
+            ultimo[tienda] = max(fecha, ultimo.get(tienda, fecha))
+            mas_viejo[tienda] = min(fecha, mas_viejo.get(tienda, fecha))
+    principales = [f for t, f in ultimo.items() if t not in TIENDAS_SOLO_AVISO]
+    fecha_web = min(principales or ultimo.values(), default=hoy)
+    desfasadas = [
+        {"tienda": t, "fecha": _fecha_larga_es(mas_viejo[t])}
+        for t in sorted(mas_viejo)
+        if t in TIENDAS_SOLO_AVISO and mas_viejo[t] < fecha_web
+    ]
+    return fecha_web, desfasadas
+
+
+# Tiendas con precios más viejos que la fecha de la web (se rellena en main)
+TIENDAS_DESFASADAS: list[dict] = []
+
+
 def contexto_base(last_updated: str) -> dict:
     """Contexto común a todas las páginas."""
     from datetime import date as _date
@@ -1405,6 +1444,7 @@ def contexto_base(last_updated: str) -> dict:
         "fecha_datos_larga": _fecha_larga_es(last_updated),      # "14 de septiembre"
         "dias_desde_datos": dias,
         "datos_obsoletos":  dias > 10,
+        "tiendas_desfasadas": TIENDAS_DESFASADAS,
         "active_slug":      None,
         "current_year":     last_updated[:4],
         "ofertas_slug":     OFERTAS_SLUG,
@@ -5158,12 +5198,10 @@ if __name__ == "__main__":
     print("\n🔍 Pre-filtrando dataset plano...")
     productos_flat, _formato_unidades_by_url = filtrar_productos_flat(productos_flat)
 
-    # Fecha a mostrar en la web: la más antigua entre todos los productos.
-    # Si alguna tienda usa fallback (datos viejos), el usuario ve la fecha real.
-    last_updated = datetime.now().strftime("%Y-%m-%d")
-    _fechas_planas = [p["fecha_scraping"] for p in productos_flat if p.get("fecha_scraping")]
-    if _fechas_planas:
-        last_updated = min(_fechas_planas)
+    # Fecha a mostrar en la web, y tiendas cuyos precios son de antes
+    last_updated, TIENDAS_DESFASADAS = fecha_web_y_desfasadas(
+        productos_flat, datetime.now().strftime("%Y-%m-%d"))
+    print(f"   → Fecha de la web: {last_updated}; tiendas desfasadas: {TIENDAS_DESFASADAS or 'ninguna'}")
 
     # Fecha por tienda para informe y check
     fechas_por_tienda: dict[str, str] = {}

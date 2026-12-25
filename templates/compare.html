@@ -279,7 +279,7 @@
     </div>
     <div class="cmp-hero-label">Comparativa</div>
     <h1>{{ producto_a.nombre_seo }} vs {{ producto_b.nombre_seo }}: comparativa completa</h1>
-    <p class="cmp-hero-sub">Precio, características y dónde comprarlo más barato. Precios actualizados el {{ fecha_datos }}.</p>
+    <p class="cmp-hero-sub">Precio, características y dónde comprarlo más barato. Precios actualizados el {{ fecha_datos }}{% for t in tiendas_desfasadas if t.tienda in (producto_a.tienda_mas_barata, producto_b.tienda_mas_barata) %} (los de {{ t.tienda }}, el {{ t.fecha }}){% endfor %}.</p>
   </div>
 </div>
 
