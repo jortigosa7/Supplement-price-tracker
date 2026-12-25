@@ -1,8 +1,9 @@
 {
   "prozis_fallback_consecutivo": {
-    "BCAA": 10,
-    "Creatina": 10,
-    "Pre-Entreno": 10,
-    "Proteinas Whey": 0
-  }
+    "BCAA": 11,
+    "Creatina": 11,
+    "Pre-Entreno": 11,
+    "Proteinas Whey": 1
+  },
+  "tiendas_en_fallback": []
 }

@@ -237990,12 +237990,6 @@
     "tienda": "Prozis"
   },
   {
-    "producto_id": "evobcaa-s-complex-en-polvo-1kg-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 12.83,
-    "tienda": "HSN"
-  },
-  {
     "producto_id": "origin-intra-workout-1-2kg-1-2kg-desconocida",
     "fecha": "2026-12-23",
     "precio": 34.99,
@@ -238138,18 +238132,6 @@
     "fecha": "2026-12-23",
     "precio": 26.49,
     "tienda": "MyProtein"
-  },
-  {
-    "producto_id": "creatina-excell-100-creapure-en-polvo-1kg-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 28.05,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "evocreatine-500g-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 14.45,
-    "tienda": "HSN"
   },
   {
     "producto_id": "gold-nutrition-creatine-carbs-600g-gold-nutrition",
@@ -238602,34 +238584,10 @@
     "tienda": "Nutritienda"
   },
   {
-    "producto_id": "creatina-excell-1000mg-100-creapure-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 16.45,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "creatina-monohidrato-1000mg-creatina-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 9.52,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "evokalyn-creatina-alcalina-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 19.55,
-    "tienda": "HSN"
-  },
-  {
     "producto_id": "nutrisport-sticks-creatina-creapure-20-uds-20sobres-nutrisport",
     "fecha": "2026-12-23",
     "precio": 18.4,
     "tienda": "Nutritienda"
-  },
-  {
-    "producto_id": "evobeast-1kg-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 16.18,
-    "tienda": "HSN"
   },
   {
     "producto_id": "beta-alanina-en-polvo-500g-desconocida",
@@ -238998,54 +238956,6 @@
     "tienda": "Nutritienda"
   },
   {
-    "producto_id": "beta-alanina-1000mg-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 10.75,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "l-taurina-500mg-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 4.98,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "evoripped-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 22.5,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "citrulina-malato-2-1-1000mg-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 13.39,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "beta-alanina-1000mg-carnosyn-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 16.74,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "arginina-alfa-cetoglutarato-1000mg-aakg-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 10.02,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "extracto-de-amaranto-oxystorm-50-1-650mg-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 23.45,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "evopump-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 30.8,
-    "tienda": "HSN"
-  },
-  {
     "producto_id": "aislado-de-proteina-de-guisante-2-88kg-desconocida",
     "fecha": "2026-12-23",
     "precio": 39.99,
@@ -239076,12 +238986,6 @@
     "tienda": "Hivital"
   },
   {
-    "producto_id": "aislado-de-proteina-hidrolizada-clear-whey-1kg-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 22.09,
-    "tienda": "HSN"
-  },
-  {
     "producto_id": "biotech-usa-protein-power-4000g-proteina-premium-biotechusa",
     "fecha": "2026-12-23",
     "precio": 89.9,
@@ -239094,28 +238998,10 @@
     "tienda": "MyProtein"
   },
   {
-    "producto_id": "evoclear-hydro-1kg-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 24.05,
-    "tienda": "HSN"
-  },
-  {
     "producto_id": "caseina-de-liberacion-lenta-2-7kg-desconocida",
     "fecha": "2026-12-23",
     "precio": 64.99,
     "tienda": "MyProtein"
-  },
-  {
-    "producto_id": "proteina-de-garbanzo-500g-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 12.87,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "caseinato-de-calcio-500g-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 12.99,
-    "tienda": "HSN"
   },
   {
     "producto_id": "soy-iso-protein-1000g-vitobest",
@@ -239128,12 +239014,6 @@
     "fecha": "2026-12-23",
     "precio": 27.77,
     "tienda": "Hivital"
-  },
-  {
-    "producto_id": "huevo-entero-en-polvo-500g-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 14.55,
-    "tienda": "HSN"
   },
   {
     "producto_id": "impact-whey-protein-410g-desconocida",
@@ -239250,12 +239130,6 @@
     "tienda": "Nutritienda"
   },
   {
-    "producto_id": "cafe-proteico-sin-edulcorantes-cafefitconq-500g-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 20.89,
-    "tienda": "HSN"
-  },
-  {
     "producto_id": "hydrolyzed-whey-protein-isolate-990g-hivital",
     "fecha": "2026-12-23",
     "precio": 42.0,
@@ -239266,18 +239140,6 @@
     "fecha": "2026-12-23",
     "precio": 36.99,
     "tienda": "MyProtein"
-  },
-  {
-    "producto_id": "cafe-proteico-cafefitconq-500g-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 21.27,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "evoclear-hydro-vegan-500g-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 21.99,
-    "tienda": "HSN"
   },
   {
     "producto_id": "clear-whey-isolate-500g-desconocida",
@@ -239320,12 +239182,6 @@
     "fecha": "2026-12-23",
     "precio": 136.99,
     "tienda": "MyProtein"
-  },
-  {
-    "producto_id": "evohydro-30hd-500g-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 23.99,
-    "tienda": "HSN"
   },
   {
     "producto_id": "whey-protein-100-sabor-neutro-1kg-vitobest",
@@ -239544,18 +239400,6 @@
     "tienda": "Nutritienda"
   },
   {
-    "producto_id": "peptopro-hidrolizado-de-caseina-en-polvo-500g-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 40.88,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "evopept-2-0-peptopro-500g-desconocida",
-    "fecha": "2026-12-23",
-    "precio": 40.88,
-    "tienda": "HSN"
-  },
-  {
     "producto_id": "pure-whey-isolate-95-600g-olimp",
     "fecha": "2026-12-23",
     "precio": 49.99,
@@ -239584,12 +239428,6 @@
     "fecha": "2026-12-23",
     "precio": 39.9,
     "tienda": "Nutritienda"
-  },
-  {
-    "producto_id": "evobcaa-s-complex-en-polvo-1kg-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 12.83,
-    "tienda": "HSN"
   },
   {
     "producto_id": "origin-intra-workout-1-2kg-1-2kg-desconocida",
@@ -239736,12 +239574,6 @@
     "tienda": "MyProtein"
   },
   {
-    "producto_id": "creatina-excell-100-creapure-en-polvo-1kg-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 28.05,
-    "tienda": "HSN"
-  },
-  {
     "producto_id": "gold-nutrition-creatine-carbs-600g-gold-nutrition",
     "fecha": "2026-12-25",
     "precio": 17.99,
@@ -239752,12 +239584,6 @@
     "fecha": "2026-12-25",
     "precio": 31.99,
     "tienda": "MyProtein"
-  },
-  {
-    "producto_id": "evocreatine-500g-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 16.18,
-    "tienda": "HSN"
   },
   {
     "producto_id": "creatina-concept-500g-mega-plus",
@@ -240198,34 +240024,10 @@
     "tienda": "Nutritienda"
   },
   {
-    "producto_id": "creatina-excell-1000mg-100-creapure-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 16.45,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "creatina-monohidrato-1000mg-creatina-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 9.17,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "evokalyn-creatina-alcalina-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 19.55,
-    "tienda": "HSN"
-  },
-  {
     "producto_id": "nutrisport-sticks-creatina-creapure-20-uds-20sobres-nutrisport",
     "fecha": "2026-12-25",
     "precio": 18.4,
     "tienda": "Nutritienda"
-  },
-  {
-    "producto_id": "evobeast-1kg-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 16.18,
-    "tienda": "HSN"
   },
   {
     "producto_id": "beta-alanina-en-polvo-500g-desconocida",
@@ -240582,54 +240384,6 @@
     "tienda": "Nutritienda"
   },
   {
-    "producto_id": "beta-alanina-1000mg-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 10.75,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "l-taurina-500mg-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 4.81,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "evoripped-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 22.9,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "citrulina-malato-2-1-1000mg-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 12.9,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "beta-alanina-1000mg-carnosyn-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 16.15,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "arginina-alfa-cetoglutarato-1000mg-aakg-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 9.67,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "extracto-de-amaranto-oxystorm-50-1-650mg-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 23.45,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "evopump-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 31.35,
-    "tienda": "HSN"
-  },
-  {
     "producto_id": "aislado-de-proteina-de-guisante-2-88kg-desconocida",
     "fecha": "2026-12-25",
     "precio": 39.99,
@@ -240660,12 +240414,6 @@
     "tienda": "Hivital"
   },
   {
-    "producto_id": "aislado-de-proteina-hidrolizada-clear-whey-1kg-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 22.09,
-    "tienda": "HSN"
-  },
-  {
     "producto_id": "biotech-usa-protein-power-4000g-proteina-premium-biotechusa",
     "fecha": "2026-12-25",
     "precio": 89.9,
@@ -240678,28 +240426,10 @@
     "tienda": "MyProtein"
   },
   {
-    "producto_id": "evoclear-hydro-1kg-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 24.05,
-    "tienda": "HSN"
-  },
-  {
     "producto_id": "caseina-de-liberacion-lenta-2-7kg-desconocida",
     "fecha": "2026-12-25",
     "precio": 64.99,
     "tienda": "MyProtein"
-  },
-  {
-    "producto_id": "proteina-de-garbanzo-500g-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 12.42,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "caseinato-de-calcio-500g-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 12.99,
-    "tienda": "HSN"
   },
   {
     "producto_id": "soy-iso-protein-1000g-vitobest",
@@ -240718,12 +240448,6 @@
     "fecha": "2026-12-25",
     "precio": 27.77,
     "tienda": "Hivital"
-  },
-  {
-    "producto_id": "huevo-entero-en-polvo-500g-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 14.29,
-    "tienda": "HSN"
   },
   {
     "producto_id": "impact-whey-protein-410g-desconocida",
@@ -240834,12 +240558,6 @@
     "tienda": "MyProtein"
   },
   {
-    "producto_id": "cafe-proteico-cafefitconq-500g-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 19.0,
-    "tienda": "HSN"
-  },
-  {
     "producto_id": "100-real-whey-protein-907g-desconocida",
     "fecha": "2026-12-25",
     "precio": 34.99,
@@ -240924,12 +240642,6 @@
     "tienda": "Nutritienda"
   },
   {
-    "producto_id": "cafe-proteico-sin-edulcorantes-cafefitconq-500g-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 20.89,
-    "tienda": "HSN"
-  },
-  {
     "producto_id": "latte-de-avellana-proteico-con-cafeina-extra-400g-desconocida",
     "fecha": "2026-12-25",
     "precio": 16.79,
@@ -240970,12 +240682,6 @@
     "fecha": "2026-12-25",
     "precio": 89.0,
     "tienda": "Nutritienda"
-  },
-  {
-    "producto_id": "evoclear-hydro-vegan-500g-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 22.4,
-    "tienda": "HSN"
   },
   {
     "producto_id": "hidrolizado-de-proteina-de-ternera-aislada-780g-desconocida",
@@ -241036,12 +240742,6 @@
     "fecha": "2026-12-25",
     "precio": 136.99,
     "tienda": "MyProtein"
-  },
-  {
-    "producto_id": "evohydro-30hd-500g-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 23.99,
-    "tienda": "HSN"
   },
   {
     "producto_id": "whey-protein-100-sabor-neutro-1kg-vitobest",
@@ -241348,18 +241048,6 @@
     "fecha": "2026-12-25",
     "precio": 79.9,
     "tienda": "Nutritienda"
-  },
-  {
-    "producto_id": "peptopro-hidrolizado-de-caseina-en-polvo-500g-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 40.14,
-    "tienda": "HSN"
-  },
-  {
-    "producto_id": "evopept-2-0-peptopro-500g-desconocida",
-    "fecha": "2026-12-25",
-    "precio": 40.88,
-    "tienda": "HSN"
   },
   {
     "producto_id": "pure-whey-isolate-95-600g-olimp",
