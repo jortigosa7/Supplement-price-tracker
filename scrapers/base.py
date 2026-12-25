@@ -61,9 +61,10 @@ def url_canonica(url: str) -> str:
 
 # Scrapes que se guardaron con precios erróneos: (tienda, fecha). No sirven como dato
 # anterior de reserva ni como historial de precios.
-#   HSN 2026-12-23: HSN quitó el <select> de formatos y se guardó el precio "Desde"
-#   (bote pequeño) con el peso del formato grande (Evobasic 2 kg a 12,30 €).
-SCRAPES_DESCARTADOS = {("HSN", "2026-12-23")}
+#   HSN 2026-12-23 y 2026-12-25: HSN quitó el <select> de formatos y se guardó el precio
+#   "Desde" (bote pequeño) con el peso del formato grande (Evobasic 2 kg a 12,30 €). El 25
+#   se relanzó ya arreglado, pero con la misma fecha: ese día HSN no suma al historial.
+SCRAPES_DESCARTADOS = {("HSN", "2026-12-23"), ("HSN", "2026-12-25")}
 
 
 def scrape_descartado(tienda: str, fecha: str) -> bool:
