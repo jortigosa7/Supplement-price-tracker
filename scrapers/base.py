@@ -67,6 +67,13 @@ def url_canonica(url: str) -> str:
 SCRAPES_DESCARTADOS = {("HSN", "2026-12-23"), ("HSN", "2026-12-25")}
 
 
+# Tiendas que ya no salen en la web. No se scrapean, y sus productos se quitan de los
+# datasets ya guardados. Para recuperar una, sacarla de aquí (ver CLAUDE.md).
+#   Prozis (dic 2026): sin afiliación, y su web bloquea el scraper a ratos, así que
+#   se publicaban precios de hace semanas.
+TIENDAS_RETIRADAS = {"Prozis"}
+
+
 def scrape_descartado(tienda: str, fecha: str) -> bool:
     return (tienda, fecha) in SCRAPES_DESCARTADOS
 

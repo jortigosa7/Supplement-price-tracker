@@ -1,10 +1,10 @@
 {% extends "base.html" %}
 
 {% block title %}Comparador de Suplementos Fitness España 2026 — Mejor Precio | StackFit{% endblock %}
-{% block meta_desc %}Compara precios de proteína whey, creatina, BCAA y pre-entreno en HSN, MyProtein, Nutritienda y Prozis. {{ total_productos }} productos ordenados por €/kg. Actualizado varias veces por semana.{% endblock %}
+{% block meta_desc %}Compara precios de proteína whey, creatina, BCAA y pre-entreno en HSN, MyProtein, Nutritienda e Hivital. {{ total_productos }} productos ordenados por €/kg. Actualizado varias veces por semana.{% endblock %}
 {% block meta_keywords %}comparador suplementos España, mejor precio proteína whey España, suplementos fitness baratos, creatina precio España{% endblock %}
 {% block og_title %}Comparador de Suplementos Fitness España 2026{% endblock %}
-{% block og_desc %}Compara precios de proteína whey, creatina, BCAA y pre-entreno en HSN, MyProtein, Nutritienda y Prozis. {{ total_productos }} productos ordenados por €/kg. Actualizado varias veces por semana.{% endblock %}
+{% block og_desc %}Compara precios de proteína whey, creatina, BCAA y pre-entreno en HSN, MyProtein, Nutritienda e Hivital. {{ total_productos }} productos ordenados por €/kg. Actualizado varias veces por semana.{% endblock %}
 
 {% block extra_head %}
 <script type="application/ld+json">
@@ -44,7 +44,7 @@
       EL MEJOR PRECIO<br>EN <em style="color:var(--accent);font-style:normal;">SUPLEMENTOS</em><br>FITNESS EN ESPAÑA
     </h1>
     <p style="font-size:0.95rem;color:#888;max-width:520px;line-height:1.7;margin-bottom:28px;">
-      Comparamos HSN, MyProtein, Nutritienda, Prozis e Hivital — ordenados por €/kg para que nunca pagues de más.
+      Comparamos HSN, MyProtein, Nutritienda e Hivital — ordenados por €/kg para que nunca pagues de más.
     </p>
     <div style="display:flex;gap:28px;flex-wrap:wrap;margin-bottom:28px;">
       <div><div style="font-size:1.5rem;font-weight:900;color:var(--accent);line-height:1;">{{ total_productos }}</div><div style="font-size:0.62rem;color:#555;text-transform:uppercase;letter-spacing:0.1em;margin-top:3px;">Productos</div></div>
@@ -235,7 +235,7 @@
     <p class="section-label">Cómo funciona</p>
     <div class="steps-grid">
       {% for num, title, desc in [
-        ("01", "Rastreamos precios", "Nuestros scrapers revisan HSN, MyProtein, Nutritienda, Prozis e Hivital varias veces por semana."),
+        ("01", "Rastreamos precios", "Nuestros scrapers revisan HSN, MyProtein, Nutritienda e Hivital varias veces por semana."),
         ("02", "Normalizamos por kg", "Convertimos todos los precios a €/kg para comparar botes de distintos tamaños de forma justa."),
         ("03", "Tú decides", "Ves todos los precios ordenados de más barato a más caro. Sin registro, sin spam.")
       ] %}
