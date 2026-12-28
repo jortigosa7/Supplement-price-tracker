@@ -1,17 +1,17 @@
 {
   "fecha": "2026-12-28",
-  "total_productos": 526,
+  "total_productos": 522,
   "por_tienda": {
-    "HSN": 82,
+    "HSN": 80,
     "MyProtein": 52,
     "Nutritienda": 300,
-    "Prozis": 88,
+    "Prozis": 86,
     "Hivital": 5
   },
   "n_comparaciones": 64,
   "grupos_multitienda": 1,
   "n_sitemap_indexable": 83,
-  "n_paginas_producto": 88,
+  "n_paginas_producto": 87,
   "ids": [
     "100-black-bol-bcaa-powder-450g-best-body-nutrition",
     "100-creatina-creapure-250g-best-protein",
@@ -271,7 +271,6 @@
     "evodiet-vegan-2kg-desconocida",
     "evoeaa-s-1kg-desconocida",
     "evoeaa-s-energy-1kg-desconocida",
-    "evoegg-2-0-albumina-de-huevo-2kg-desconocida",
     "evoexcel-sin-edulcorantes-whey-protein-isolate-concentrate-2kg-desconocida",
     "evoexcel-whey-protein-isolate-concentrate-2kg-desconocida",
     "evohydro-2-0-hydro-whey-2kg-desconocida",
@@ -310,7 +309,6 @@
     "gold-standard-pre-workout-330g-optimum-nutrition",
     "gold-whey500g-weider",
     "golden-protein-2kg-desconocida",
-    "golden-protein-vegan-2kg-desconocida",
     "goldnutrition-100-creatina-monohidrato-potencia-pura-200g-gold-nutrition",
     "goldnutrition-creatine-power-mix-creapure-premium-1000g-gold-nutrition",
     "goldnutrition-pre-entrenamiento-explosivo-maximo-rendimiento-1000g-gold-nutritio",
@@ -396,8 +394,6 @@
     "mutant-madness-potencia-tus-entrenamientos-225g-mutant",
     "myprotein-clear-whey-isolate-260g-myprotein",
     "n-o-shox-1320g-desconocida",
-    "natural-real-whey-isolate-1814g-desconocida",
-    "natural-real-whey-isolate-907g-desconocida",
     "natural-real-whey-protein-1814g-desconocida",
     "natural-real-whey-protein-907g-desconocida",
     "neox-preworkout-400g-hypertrophy-nutrition",
@@ -799,7 +795,6 @@
     "evodiet-vegan-2kg-hsn",
     "evoeaa-s-1kg-hsn",
     "evoeaa-s-energy-1kg-hsn",
-    "evoegg-2-0-albumina-de-huevo-2kg-hsn",
     "evoexcel-sin-edulcorantes-whey-protein-isolate-concentrate",
     "evoexcel-whey-protein-isolate-concentrate-2kg-hsn",
     "evohydro-2-0-hydro-whey-2kg-hsn",
@@ -838,7 +833,6 @@
     "gold-standard-pre-workout-330g-optimum-nutrition",
     "gold-whey500g-weider",
     "golden-protein-2kg-hsn",
-    "golden-protein-vegan-2kg-hsn",
     "goldnutrition-100-creatina-monohidrato-potencia-pura-200g",
     "goldnutrition-creatine-power-mix-creapure-premium-1000g-gold",
     "goldnutrition-pre-entrenamiento-explosivo-maximo-rendimiento",
@@ -924,8 +918,6 @@
     "mutant-madness-potencia-tus-entrenamientos-225g",
     "myprotein-clear-whey-isolate-260g",
     "n-o-shox-1320g-prozis",
-    "natural-real-whey-isolate-1814g-prozis",
-    "natural-real-whey-isolate-907g-prozis",
     "natural-real-whey-protein-1814g-prozis",
     "natural-real-whey-protein-907g-prozis",
     "neox-preworkout-400g-hypertrophy-nutrition",
@@ -1068,10 +1060,10 @@
     "zero-diet-whey-750g-prozis"
   ],
   "rating_cobertura_por_tienda": {
-    "HSN": 0.9878048780487805,
+    "HSN": 0.9875,
     "MyProtein": 0.8076923076923077,
     "Nutritienda": 0.5083612040133779,
-    "Prozis": 0.9659090909090909,
+    "Prozis": 0.9651162790697675,
     "Hivital": 0.0
   }
 }
