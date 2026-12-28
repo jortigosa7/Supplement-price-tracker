@@ -1,13 +1,38 @@
 {
-  "fecha": "2026-12-25",
+  "fecha": "2026-12-28",
   "ofertas_url": "https://stackfit.es/ofertas/",
   "minimos": [
+    {
+      "id": "evocreatine-500g-desconocida",
+      "nombre": "Evocreatine 500 g",
+      "categoria": "creatina",
+      "tienda": "HSN",
+      "fecha": "2026-12-28",
+      "peso_kg": 0.5,
+      "precio_por_kg": 19.98,
+      "valoraciones": 27,
+      "url_afiliado": "https://www.hsnstore.com/affiliate/click/index?linkid=cHJvZHVjdHx8fHxKT1JUSUdPU0F8fGh0dHBzOi8vd3d3LmhzbnN0b3JlLmNvbS9tYXJjYXMvc3BvcnQtc2VyaWVzL2V2b2NyZWF0aW5l",
+      "pagina_url": "/creatina/evocreatine-hsn/",
+      "interes": 56.5,
+      "puesto": 1,
+      "puesto_total": 74,
+      "puesto_texto": "la 1.ª creatina más barata por €/kg de las 74 que seguimos",
+      "precio": 9.99,
+      "precio_habitual": 15.61,
+      "minimo_anterior": 9.99,
+      "rebaja_pct": 36.0,
+      "es_record": false,
+      "dias_historial": 89,
+      "n_fechas": 42,
+      "desde": "2026-12-28",
+      "pagina_url_abs": "https://stackfit.es/creatina/evocreatine-hsn/"
+    },
     {
       "id": "evo-4-1-1-bcaa-s-instantaneos-en-polvo-1kg-desconocida",
       "nombre": "Evo 4:1:1 (BCAA's instantáneos) en polvo 1 kg",
       "categoria": "bcaa",
       "tienda": "HSN",
-      "fecha": "2026-12-25",
+      "fecha": "2026-12-28",
       "peso_kg": 1.0,
       "precio_por_kg": 17.9,
       "valoraciones": 227,
@@ -22,9 +47,9 @@
       "minimo_anterior": 20.66,
       "rebaja_pct": 13.4,
       "es_record": true,
-      "dias_historial": 88,
-      "n_fechas": 43,
-      "desde": "2026-12-25",
+      "dias_historial": 89,
+      "n_fechas": 42,
+      "desde": "2026-12-28",
       "pagina_url_abs": "https://stackfit.es/bcaa/evo-4-1-1-bcaa-s-instantaneos-en-polvo-hsn/"
     }
   ]
