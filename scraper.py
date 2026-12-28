@@ -32,7 +32,7 @@ import pandas as pd
 
 from limpieza import limpiar_dataset
 from scrapers import nutritienda, hsn, prozis, myprotein, hivital
-from scrapers.base import scrape_descartado
+from scrapers.base import TIENDAS_RETIRADAS, scrape_descartado
 
 OUTPUT_DIR = "datasets"
 os.makedirs(OUTPUT_DIR, exist_ok=True)
@@ -83,7 +83,7 @@ def cargar_datos_anteriores(ficheros: list[str]) -> list[dict]:
     if not ficheros:
         return []
     with open(ficheros[0], encoding="utf-8") as f:
-        datos = json.load(f)
+        datos = [p for p in json.load(f) if p.get("tienda") not in TIENDAS_RETIRADAS]
 
     def descartado(p):
         return scrape_descartado(p.get("tienda"), p.get("fecha_scraping"))
@@ -186,7 +186,8 @@ if __name__ == "__main__":
                     _cat = _p.get("categoria", "")
                     prev_prozis_cat_counts[_cat] = prev_prozis_cat_counts.get(_cat, 0) + 1
 
-        productos_prozis = prozis.scrape(debug=debug_prozis, prev_cat_counts=prev_prozis_cat_counts)
+        if "Prozis" not in TIENDAS_RETIRADAS or debug_prozis:
+            productos_prozis = prozis.scrape(debug=debug_prozis, prev_cat_counts=prev_prozis_cat_counts)
         todos.extend(productos_prozis)
         if productos_prozis:
             print(f"  Prozis: {len(productos_prozis)} productos")

@@ -186,16 +186,6 @@
       "fuente": "GSC-1c"
     },
     {
-      "id_a": "zero-creatine-150g-desconocida",
-      "id_b": "zero-creatine-300g-desconocida",
-      "fuente": "GSC-1c"
-    },
-    {
-      "id_a": "l-arginina-300g-desconocida",
-      "id_b": "n-o-shox-1320g-desconocida",
-      "fuente": "GSC-1c-pre"
-    },
-    {
       "id_a": "evobasic-whey-2kg-desconocida",
       "id_b": "evoexcel-whey-protein-isolate-concentrate-2kg-desconocida",
       "fuente": "GrupoB"
@@ -331,5 +321,19 @@
       "fuente": "afiliadas-HSN-MyProtein"
     }
   ],
-  "total": 66
+  "total": 64,
+  "retirados": [
+    {
+      "id_a": "zero-creatine-150g-desconocida",
+      "id_b": "zero-creatine-300g-desconocida",
+      "fuente": "GSC-1c",
+      "motivo": "Prozis fuera de la web (dic 2026)"
+    },
+    {
+      "id_a": "l-arginina-300g-desconocida",
+      "id_b": "n-o-shox-1320g-desconocida",
+      "fuente": "GSC-1c-pre",
+      "motivo": "Prozis fuera de la web (dic 2026)"
+    }
+  ]
 }

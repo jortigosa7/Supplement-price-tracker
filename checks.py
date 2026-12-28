@@ -34,6 +34,7 @@ from datetime import date
 from pathlib import Path
 
 from precios_verificados import producto_verificado
+from scrapers.base import TIENDAS_RETIRADAS
 
 STATS_FILE       = "data/build_stats.json"
 REDIR_FILE       = "data/redirecciones.json"
@@ -61,6 +62,15 @@ def _cargar_stats_anteriores() -> dict:
             return json.load(f)
     except Exception:
         return {}
+
+
+def _contar_pares_retirados() -> int:
+    """Pares quitados a propósito: lista "retirados" de comparaciones.json."""
+    try:
+        with open(COMP_FILE, encoding="utf-8") as f:
+            return len(json.load(f).get("retirados", []))
+    except Exception:
+        return 0
 
 
 def _guardar_stats(stats: dict) -> None:
@@ -220,7 +230,7 @@ def _check_por_tienda(por_tienda: dict, por_tienda_ant: dict, productos_web: lis
         return errores
 
     for tienda, count_ant in por_tienda_ant.items():
-        if count_ant == 0:
+        if count_ant == 0 or tienda in TIENDAS_RETIRADAS:
             continue
         count_act = por_tienda.get(tienda, 0)
         drop = (count_ant - count_act) / count_ant
@@ -253,9 +263,11 @@ def _check_metricas(stats_act: dict, stats_ant: dict) -> list[str]:
         print(f"  ⚠️  AVISO [CHECK 4] páginas de producto: {act_prod} ahora vs {ant_prod} antes (−{ant_prod - act_prod}).")
 
     # Sitemap (sin páginas de producto): no debe bajar nunca
+    # (salvo las comparaciones retiradas a propósito desde el build anterior)
     ant_sitemap = stats_ant.get("n_sitemap_indexable")
     act_sitemap = stats_act.get("n_sitemap_indexable")
-    if ant_sitemap is not None and act_sitemap is not None and act_sitemap < ant_sitemap:
+    retiradas = stats_act.get("n_pares_retirados", 0) - stats_ant.get("n_pares_retirados", 0)
+    if ant_sitemap is not None and act_sitemap is not None and act_sitemap < ant_sitemap - max(retiradas, 0):
         errores.append(
             f"[CHECK 4] páginas en sitemap bajó: {act_sitemap} ahora vs {ant_sitemap} antes (−{ant_sitemap - act_sitemap}).\n"
             f"  Si es intencionado, ignora. Si no, busca qué página desapareció."
@@ -812,7 +824,7 @@ def _check_scrape_stats() -> list[str]:
         else:
             errores.append(msg)
 
-    fallback = stats.get("prozis_fallback_consecutivo", {})
+    fallback = {} if "Prozis" in TIENDAS_RETIRADAS else stats.get("prozis_fallback_consecutivo", {})
     criticos = {cat: n for cat, n in fallback.items() if n >= 3}
     if not criticos:
         return errores
@@ -1172,6 +1184,7 @@ def run_all_checks(
     docs_dir: str = DOCS_DIR,
     fechas_por_tienda: dict | None = None,
     ids_faltantes_gen: list | None = None,
+    productos_retirados: list[dict] | None = None,
 ) -> bool:
     """
     Corre todos los checks post-build.
@@ -1179,6 +1192,12 @@ def run_all_checks(
     Devuelve True si todos los checks pasan, False si hay errores.
     """
     stats_ant = _cargar_stats_anteriores()
+
+    # Los productos de TIENDAS_RETIRADAS desaparecen a propósito: fuera de la comparación
+    # con el build anterior (CHECK 8, 8b y AUSENTES)
+    for campo, clave in (("ids", "id"), ("slugs", "slug_publico")):
+        quitados = {p.get(clave) for p in productos_retirados or []}
+        stats_ant[campo] = [x for x in stats_ant.get(campo, []) if x not in quitados]
 
     # ── Recopilar métricas del build actual ───────────────────────────────
     por_tienda: dict[str, int] = {}
@@ -1211,6 +1230,7 @@ def run_all_checks(
         "grupos_multitienda":          grupos_multitienda,
         "n_sitemap_indexable":         n_sitemap,
         "n_paginas_producto":          n_paginas_producto,
+        "n_pares_retirados":           _contar_pares_retirados(),
         "ids":                         sorted(ids_act),
         "slugs":                       sorted(slugs_act),
         "rating_cobertura_por_tienda": _rating_cobertura,

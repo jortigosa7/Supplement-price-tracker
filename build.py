@@ -34,7 +34,7 @@ from itertools import combinations
 from jinja2 import Environment, FileSystemLoader
 from markupsafe import Markup
 from build_additions import compute_spark_data
-from scrapers.base import scrape_descartado, url_canonica
+from scrapers.base import TIENDAS_RETIRADAS, scrape_descartado, url_canonica
 from checks import TIENDAS_SOLO_AVISO, run_all_checks
 import black_friday as bf_mod
 import minimos as minimos_mod
@@ -125,7 +125,7 @@ CATEGORIA_CONFIG = {
         ),
         "como_comparamos": (
             "Actualizamos los precios varias veces por semana extrayendo datos directamente de las webs de "
-            "HSN, MyProtein, Nutritienda y Prozis. Calculamos el precio por kilogramo para que "
+            "HSN, MyProtein, Nutritienda e Hivital. Calculamos el precio por kilogramo para que "
             "puedas comparar botes de distintos tamaños de forma justa y encontrar siempre la mejor oferta."
         ),
         "faq": [
@@ -186,7 +186,7 @@ CATEGORIA_CONFIG = {
         ),
         "como_comparamos": (
             "Comparamos proteínas veganas de soja, guisante, arroz, cáñamo y mezclas de HSN, "
-            "MyProtein, Nutritienda, Prozis e Hivital. Precio/kg actualizado varias veces por semana."
+            "MyProtein, Nutritienda e Hivital. Precio/kg actualizado varias veces por semana."
         ),
         "faq": [
             {
@@ -254,7 +254,7 @@ CATEGORIA_CONFIG = {
         ),
         "como_comparamos": (
             "Comparamos precios de creatina monohidrato, Creapure y otras formas en HSN, MyProtein, "
-            "Nutritienda y Prozis. El precio/kg es especialmente útil aquí porque los formatos varían "
+            "Nutritienda e Hivital. El precio/kg es especialmente útil aquí porque los formatos varían "
             "mucho: desde sobres de 300 g hasta botes de 1 kg o más."
         ),
         "faq": [
@@ -307,7 +307,7 @@ CATEGORIA_CONFIG = {
         ),
         "como_comparamos": (
             "Comparamos BCAA en polvo y cápsulas de distintas ratios (2:1:1, 4:1:1, 8:1:1) en HSN, MyProtein, "
-            "Nutritienda y Prozis. El precio/kg permite comparar formatos muy distintos de forma justa."
+            "Nutritienda e Hivital. El precio/kg permite comparar formatos muy distintos de forma justa."
         ),
         "faq": [
             {
@@ -365,7 +365,7 @@ CATEGORIA_CONFIG = {
             "sensibilidad. Evita tomarlo después de las 17:00 si eres sensible a la cafeína."
         ),
         "como_comparamos": (
-            "Comparamos pre-entrenos de HSN, MyProtein, Nutritienda y Prozis ordenados por precio/kg. "
+            "Comparamos pre-entrenos de HSN, MyProtein y Nutritienda ordenados por precio/kg. "
             "Ten en cuenta que los pre-entrenos varían mucho en composición: compara ingredientes y dosis "
             "además del precio para tomar la mejor decisión."
         ),
@@ -2539,8 +2539,10 @@ def generar_categoria(env, cat_raw: str, cfg: dict, productos_web: list[dict], l
         or f"Comparador de {cfg['display']} en España: precios €/kg actualizados | StackFit"
     )
     _h1_seo = _h1_seo_tpl.format(anio=_anio) if _h1_seo_tpl else None
+    # Hivital no vende pre-entrenos
+    _tiendas = "HSN, MyProtein y Nutritienda" if cfg["slug"] == "pre-entreno" else "HSN, MyProtein, Nutritienda e Hivital"
     _seo_desc  = cfg.get("seo_desc") or (
-        f"Compara precios de {cfg['display']} de HSN, MyProtein, Prozis y Nutritienda "
+        f"Compara precios de {cfg['display']} de {_tiendas} "
         f"normalizados a €/kg. Encuentra la marca más barata en España. "
         f"Actualizado en {mes_anio}."
     )
@@ -3781,7 +3783,7 @@ PAGINAS_LEGALES = [
 <p>StackFit no es una tienda online, no vende productos ni interviene en los procesos de compra. Las transacciones se realizan directamente entre el usuario y la tienda correspondiente.</p>
 
 <h2>Propiedad intelectual</h2>
-<p>El diseño, código fuente, textos editoriales y estructura del sitio son propiedad de Javier. Los nombres de productos, marcas y logotipos que aparecen en el comparador son propiedad de sus respectivos titulares (HSN, MyProtein, Nutritienda, Prozis, etc.) y se muestran únicamente con fines informativos y comparativos.</p>
+<p>El diseño, código fuente, textos editoriales y estructura del sitio son propiedad de Javier. Los nombres de productos, marcas y logotipos que aparecen en el comparador son propiedad de sus respectivos titulares (HSN, MyProtein, Nutritienda, Hivital, etc.) y se muestran únicamente con fines informativos y comparativos.</p>
 <p>Los precios, nombres de producto y demás datos comerciales son extraídos de fuentes públicas y pueden estar sujetos a derechos de sus respectivos propietarios.</p>
 
 <h2>Exclusión de responsabilidad</h2>
@@ -3815,7 +3817,7 @@ PAGINAS_LEGALES = [
 <ul>
   <li><strong>Google Search Console:</strong> utilizado para monitorizar la presencia del sitio en resultados de búsqueda. Puede implicar el procesamiento de datos de navegación por parte de Google. Consulta la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidad de Google</a>.</li>
   <li><strong>Awin (programa de afiliados):</strong> los enlaces de afiliado pueden contener identificadores de seguimiento que permiten a Awin registrar si una compra se ha originado desde StackFit. Consulta la <a href="https://www.awin.com/es/privacidad" target="_blank" rel="noopener">política de privacidad de Awin</a>.</li>
-  <li><strong>Tiendas vinculadas</strong> (HSN, MyProtein, Nutritienda, Prozis): al hacer clic en un enlace y acceder a su web, quedarás sujeto a sus propias políticas de privacidad y cookies.</li>
+  <li><strong>Tiendas vinculadas</strong> (HSN, MyProtein, Nutritienda, Hivital): al hacer clic en un enlace y acceder a su web, quedarás sujeto a sus propias políticas de privacidad y cookies.</li>
 </ul>
 
 <h2>Base legal del tratamiento</h2>
@@ -3842,8 +3844,10 @@ PAGINAS_LEGALES = [
 <p>Actualmente StackFit tiene acuerdo de afiliación activo con:</p>
 <ul>
   <li><strong>HSN Store</strong> — ID de afiliado: JORTIGOSA</li>
+  <li><strong>MyProtein</strong> — a través de la red Awin</li>
+  <li><strong>Hivital</strong> — a través de la red Awin</li>
 </ul>
-<p>En el futuro próximo esperamos incorporar MyProtein, Nutritienda y Prozis cuando se confirmen las aprobaciones de Awin.</p>
+<p>Con Nutritienda no tenemos acuerdo: mostramos sus precios para que la comparación sea más completa, y no cobramos nada si compras allí.</p>
 
 <h2>¿Influye en los resultados?</h2>
 <p><strong>No.</strong> La ordenación de los productos es siempre por precio por kilogramo, de menor a mayor, independientemente de con qué tienda tengamos acuerdo. Un producto de HSN puede aparecer más caro que uno de MyProtein en el ranking si efectivamente lo es.</p>
@@ -3861,7 +3865,7 @@ PAGINAS_LEGALES = [
         "updated":       None,
         "content": """
 <h2>Qué es StackFit</h2>
-<p>StackFit es un comparador de precios de suplementos deportivos en España. Compara proteína whey, creatina, BCAA y pre-entreno entre HSN, MyProtein, Nutritienda y Prozis, ordenando los resultados por precio por kilogramo para que la comparación sea justa independientemente del tamaño del bote.</p>
+<p>StackFit es un comparador de precios de suplementos deportivos en España. Compara proteína whey, creatina, BCAA y pre-entreno entre HSN, MyProtein, Nutritienda e Hivital, ordenando los resultados por precio por kilogramo para que la comparación sea justa independientemente del tamaño del bote.</p>
 <p>La idea es simple: que no tengas que abrir cuatro pestañas distintas y hacer cálculos mentales para saber qué bote de proteína sale más barato por gramo.</p>
 
 <h2>Cómo funciona</h2>
@@ -4182,7 +4186,7 @@ def generar_black_friday(env, analisis: dict, productos_web: list[dict], tiendas
                "precio a primeros de noviembre y luego lo «rebaja» al precio de octubre, para nosotros sigue "
                "siendo el precio de siempre.")},
         {"q": "¿Qué tiendas revisáis?",
-         "a": (f"HSN, MyProtein, Prozis, Nutritienda y Hivital. Las cifras generales incluyen las cinco; "
+         "a": (f"HSN, MyProtein, Nutritienda e Hivital. Las cifras generales incluyen las cuatro; "
                f"las ofertas con enlace son de las tiendas con las que colaboramos ({', '.join(afiliadas)}), "
                f"que nos pagan una pequeña comisión si compras a través del enlace, sin coste para ti.")},
     ]
@@ -5193,6 +5197,7 @@ if __name__ == "__main__":
 
     # 1. Cargar dataset
     productos_flat, fichero_origen = cargar_dataset_mas_reciente()
+    productos_flat = [p for p in productos_flat if p.get("tienda") not in TIENDAS_RETIRADAS]
 
     # 1b. Pre-filtro del dataset plano
     print("\n🔍 Pre-filtrando dataset plano...")
@@ -5500,6 +5505,10 @@ if __name__ == "__main__":
         docs_dir=DOCS_DIR,
         fechas_por_tienda=fechas_por_tienda,
         ids_faltantes_gen=_ids_faltantes_gen,
+        productos_retirados=[
+            p for p in _old_productos_web
+            if p.get("precios") and all(pr.get("tienda") in TIENDAS_RETIRADAS for pr in p["precios"])
+        ],
     )
 
     # Limpiar _precio_fresco después de los checks (el check lo necesita hasta aquí)

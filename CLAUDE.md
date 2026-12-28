@@ -14,7 +14,7 @@ StackFit (https://stackfit.es) es un comparador de precios de suplementos deport
 ## Arquitectura
 
 ```
-scrapers/        → Playwright (Prozis) + requests/BeautifulSoup (HSN, MyProtein, Nutritienda)
+scrapers/        → requests/BeautifulSoup (HSN, MyProtein, Nutritienda) + Store API (Hivital)
    ↓
 data/products.json    (output normalizado a €/kg, schema flexible)
    ↓
@@ -23,11 +23,11 @@ build.py         → Jinja2 templates → docs/
 docs/            → GitHub Pages
 ```
 
-Stack: Python 3 + Playwright + BeautifulSoup + Jinja2 + vanilla JS en frontend. No hay React, no hay Node en build, no hay framework. **Mantén esto.** Cualquier propuesta de "vamos a meter Next.js / Astro / Vue" se rechaza salvo que Javier lo pida explícitamente.
+Stack: Python 3 + BeautifulSoup + Jinja2 + vanilla JS en frontend. No hay React, no hay Node en build, no hay framework. **Mantén esto.** Cualquier propuesta de "vamos a meter Next.js / Astro / Vue" se rechaza salvo que Javier lo pida explícitamente.
 
 ### Tiendas cubiertas
 
-HSN, MyProtein, Prozis, Nutritienda, Hivital.
+HSN, MyProtein, Nutritienda, Hivital. Prozis se retiró en dic 2026 (ver "Tiendas retiradas").
 
 ### Categorías cubiertas
 
@@ -37,7 +37,7 @@ Proteína Whey, Proteína Vegana (subcategoría derivada de proteina-whey), Crea
 
 - Home con filtros
 - Páginas de categoría: `/proteina-whey/`, `/proteina-vegana/`, `/creatina/`, `/bcaa/`, `/pre-entreno/`
-- 66 páginas de comparación en `/comparar/<producto-vs-producto>/` (fijas, desde `data/comparaciones.json`; 9 de ellas HSN vs MyProtein, fuente `afiliadas-HSN-MyProtein`)
+- 64 páginas de comparación en `/comparar/<producto-vs-producto>/` (fijas, desde `data/comparaciones.json`; 9 de ellas HSN vs MyProtein, fuente `afiliadas-HSN-MyProtein`)
 - `/tiendas/hsn-vs-myprotein/`: comparativa entre tiendas afiliadas (ver "Tienda vs tienda")
 - 116 páginas meta-refresh de redirección desde URLs viejas (no van en sitemap)
 - Recomendador tipo quiz en `/test/`
@@ -112,12 +112,12 @@ Proteína Whey, Proteína Vegana (subcategoría derivada de proteina-whey), Crea
 - Scrapes descartados (dic 2026): `SCRAPES_DESCARTADOS` en `scrapers/base.py`, pares (tienda, fecha) guardados con precios erróneos. El build los borra del historial y `scraper.py` no los usa como dato anterior. Si se publica otro scrape malo, añadir ahí la fecha en vez de editar `data/`.
 - Fecha de la web (dic 2026): `fecha_web_y_desfasadas()` en `build.py`. Es la de la tienda peor actualizada sin contar `TIENDAS_SOLO_AVISO` (Prozis caído dejaba toda la web y el lastmod del sitemap en el 10 de diciembre); las que van por detrás se avisan aparte con su fecha ("Prozis: precios del 10 de diciembre").
 
+- Tiendas retiradas (dic 2026): `TIENDAS_RETIRADAS` en `scrapers/base.py`. Prozis fuera porque no hay afiliación y su web bloquea el scraper a ratos (publicábamos precios de hace semanas). `scraper.py` no la scrapea ni la recupera del dataset anterior, y el build quita sus productos de los datasets guardados; el historial de precios se conserva. Sus 2 comparaciones están en `"retirados"` de `data/comparaciones.json` y redirigen a su categoría. Para quitar otra comparación a propósito, moverla ahí y añadir la redirección en `data/redirecciones.json`: el CHECK 4 descuenta los pares retirados nuevos y no da error porque baje el sitemap. **Para recuperar Prozis**: sacarla de `TIENDAS_RETIRADAS`, devolver los 2 pares a `"pares"` y quitar sus redirecciones, y volver a poner en `scrape-and-build.yml` el paso `playwright install chromium --with-deps` (solo lo usaba Prozis).
+
 ### Roto o pendiente
 
-- **Scraper Prozis**: no se tocó en el round de mayo 2026, puede seguir con selectores desactualizados.
-- **GitHub Actions**: timeout del job subido a 90 min (nov 2026; un run normal dura 40-47 min). La instalación de Playwright reintenta 2 veces con tope de 5 min y si no, instala Chromium sin dependencias (los mirrors de Ubuntu fallaron el 11 nov). El paso de build tiene `continue-on-error: true` — si build.py sale con error (ej. pares degradados), el workflow commitea y pushea igualmente, y después falla el job para generar notificación.
+- **GitHub Actions**: timeout del job subido a 90 min (nov 2026; un run normal dura 40-47 min). El paso de build tiene `continue-on-error: true` — si build.py sale con error (ej. pares degradados), el workflow commitea y pushea igualmente, y después falla el job para generar notificación.
 - **`añadir_afiliados.py`**: staged y listo, pero con MyProtein ya integrado en build.py tiene menos relevancia. Aún podría usarse para Prozis y Nutritienda si se aprueban.
-- **Prozis**: sin afiliación activa. Scraper puede tener selectores desactualizados. Desde dic 2026 está en `TIENDAS_SOLO_AVISO` (`checks.py`): su fallback (CHECK SCRAPE) y sus datos viejos (CHECK FECHAS) dan aviso y no error, porque el error tumbaba el build y se saltaban los avisos de Telegram (5 de 10 runs entre el 3 y el 16 dic). Sus precios en la web pueden ir desfasados.
 
 ### Decisiones tomadas que no se revisan sin pedir
 
