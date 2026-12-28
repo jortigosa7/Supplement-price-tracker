@@ -4611,10 +4611,10 @@ def generar_nojekyll():
     print(f"✅ Generado: {path}")
 
 
-# Tiendas con rebajas fuertes muy frecuentes (MyProtein: 40-60 % casi cada semana).
-# En ellas una bajada brusca (Regla 2) es aviso, no error. HSN sigue dando error:
+# Tiendas con rebajas fuertes muy frecuentes (MyProtein: 40-60 % casi cada semana;
+# Prozis: 40 % sobre precios que antes ha subido). En ellas una bajada brusca (Regla 2) es aviso, no error. HSN sigue dando error:
 # ahí una bajada así era el bug del precio "desde".
-TIENDAS_REBAJAS_FRECUENTES = {"MyProtein"}
+TIENDAS_REBAJAS_FRECUENTES = {"MyProtein", "Prozis"}
 
 # IDs con un €/kg o un histórico que no pueden ser reales (Reglas 1 y 3, también los
 # avisos de la Regla 1). Las páginas de producto los excluyen de páginas, alternativas
