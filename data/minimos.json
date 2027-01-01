@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-30",
+  "fecha": "2027-01-01",
   "ofertas_url": "https://stackfit.es/ofertas/",
   "minimos": [
     {
@@ -7,7 +7,7 @@
       "nombre": "Evo 4:1:1 (BCAA's instantáneos) en polvo 1 kg",
       "categoria": "bcaa",
       "tienda": "HSN",
-      "fecha": "2026-12-30",
+      "fecha": "2027-01-01",
       "peso_kg": 1.0,
       "precio_por_kg": 17.9,
       "valoraciones": 227,
@@ -23,7 +23,7 @@
       "rebaja_pct": 13.4,
       "es_record": true,
       "dias_historial": 90,
-      "n_fechas": 42,
+      "n_fechas": 41,
       "desde": "2026-12-28",
       "pagina_url_abs": "https://stackfit.es/bcaa/evo-4-1-1-bcaa-s-instantaneos-en-polvo-hsn/"
     }

@@ -1,16 +1,16 @@
 {
-  "fecha": "2026-12-30",
-  "total_productos": 524,
+  "fecha": "2027-01-01",
+  "total_productos": 525,
   "por_tienda": {
     "HSN": 80,
     "MyProtein": 52,
-    "Nutritienda": 302,
+    "Nutritienda": 303,
     "Prozis": 86,
     "Hivital": 5
   },
-  "n_comparaciones": 64,
+  "n_comparaciones": 61,
   "grupos_multitienda": 1,
-  "n_sitemap_indexable": 83,
+  "n_sitemap_indexable": 80,
   "n_paginas_producto": 89,
   "ids": [
     "100-black-bol-bcaa-powder-450g-best-body-nutrition",
@@ -191,7 +191,7 @@
     "clear-iso-zero-750g-big",
     "clear-whey-isolate-500g-desconocida",
     "clear-whey-protein-y-colageno-1kg-desconocida",
-    "clear-whey-splash-390g-desconocida",
+    "clear-whey-splash-410g-desconocida",
     "cogniview-ultimate-gaming-cognitive-vision-complex-60-caps-desconocida",
     "cr5-creatine-200g-starlabs-nutrition",
     "crea-bomb-660g-scitec-nutrition",
@@ -535,7 +535,8 @@
     "zero-creatine-150g-desconocida",
     "zero-creatine-300g-desconocida",
     "zero-diet-whey-1500g-desconocida",
-    "zero-diet-whey-750g-desconocida"
+    "zero-diet-whey-750g-desconocida",
+    "zero-isolated-whey-910g-bigman"
   ],
   "slugs": [
     "100-black-bol-bcaa-powder-450g-best-body-nutrition",
@@ -717,7 +718,7 @@
     "clear-iso-zero-750g-big",
     "clear-whey-isolate-500g-myprotein",
     "clear-whey-protein-y-colageno-1kg-myprotein",
-    "clear-whey-splash-390g-myprotein",
+    "clear-whey-splash-410g-myprotein",
     "cogniview-ultimate-gaming-cognitive-vision-complex-60-caps",
     "cr5-creatine-200g-starlabs-nutrition",
     "crea-bomb-660g-scitec-nutrition",
@@ -1061,12 +1062,13 @@
     "zero-creatine-150g-prozis",
     "zero-creatine-300g-prozis",
     "zero-diet-whey-1500g-prozis",
-    "zero-diet-whey-750g-prozis"
+    "zero-diet-whey-750g-prozis",
+    "zero-isolated-whey-910g-bigman"
   ],
   "rating_cobertura_por_tienda": {
     "HSN": 0.9875,
     "MyProtein": 0.8269230769230769,
-    "Nutritienda": 0.5083056478405316,
+    "Nutritienda": 0.5099337748344371,
     "Prozis": 0.9651162790697675,
     "Hivital": 0.0
   }
